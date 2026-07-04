@@ -23,7 +23,9 @@ interface Room {
 async function startServer() {
   const app = express();
   const server = http.createServer(app);
-  const PORT = 3000;
+  // Use the port provided by the environment (v0 preview sets PORT/DEV_PORT),
+  // falling back to 3000 for local development.
+  const PORT = Number(process.env.PORT || process.env.DEV_PORT) || 3000;
 
   // --- LÓGICA DE MULTIJUGADOR ONLINE (SOCIOS/SALAS) ---
   const rooms = new Map<string, Room>();
