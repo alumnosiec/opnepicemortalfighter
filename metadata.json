@@ -1,0 +1,6 @@
+{
+  "name": "Mortal Shonen Parodia Fighter",
+  "description": "Un fabuloso juego de pelea 2D con divertidas parodias de tus personajes favoritos de anime y manga (Luffo, Zorrito, Kakaroto, Midorito, Pulpo-Sensei, Bugi y muchos más) con fabulosos ataques especiales, efectos visuales dinámicos, modo Versus y modo Historia completo con oleadas de esbirros.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
