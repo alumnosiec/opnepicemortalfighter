@@ -31,11 +31,14 @@ async function startServer() {
 
   const wss = new WebSocketServer({ noServer: true });
 
-  // Manejar upgrade de HTTP a WS de forma integrada
+  // Manejar upgrade de HTTP a WS de forma integrada solo para /ws
   server.on("upgrade", (request, socket, head) => {
-    wss.handleUpgrade(request, socket, head, (ws) => {
-      wss.emit("connection", ws, request);
-    });
+    const url = request.url || "";
+    if (url.includes("/ws")) {
+      wss.handleUpgrade(request, socket, head, (ws) => {
+        wss.emit("connection", ws, request);
+      });
+    }
   });
 
   wss.on("connection", (ws: WebSocket) => {

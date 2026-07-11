@@ -33,7 +33,9 @@ export type FighterId =
   | "DEKU"
   | "GOKU"
   | "ASTA"
-  | "KORO";
+  | "KORO"
+  | "ACE"
+  | "SHANKS";
 
 export interface Particle {
   id: number;

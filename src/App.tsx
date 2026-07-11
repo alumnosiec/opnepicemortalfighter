@@ -22,7 +22,8 @@ import {
   Unlock,
   BookOpen,
   Trophy,
-  Compass
+  Compass,
+  Smartphone
 } from "lucide-react";
 import { Fighter } from "./utils/fighter";
 import { FighterState, Particle, ARENA_OBSTACLES, STAGE_WIDTH, LARGE_STAGE_WIDTH, LARGE_ARENA_OBSTACLES, Obstacle, FighterId, STORY_STAGES, StoryStage, WeaponOnGround } from "./types";
@@ -46,7 +47,9 @@ export const ALL_CHARACTERS = [
   { id: "DEKU" as const, name: "Decu", title: "Uno Para Todos Parodia", borderClass: "border-emerald-400/90 shadow-[0_0_12px_rgba(16,185,129,0.25)]", activeClass: "bg-emerald-500/15 text-emerald-400 border-emerald-500", stats: { vel: "9", pwr: "9", hak: "8" } },
   { id: "GOKU" as const, name: "Gocu", title: "Falso Súper Rubio", borderClass: "border-amber-400/90 shadow-[0_0_12px_rgba(245,158,11,0.3)]", activeClass: "bg-amber-500/15 text-amber-450 border-amber-500", stats: { vel: "10", pwr: "10", hak: "10" } },
   { id: "ASTA" as const, name: "Astar", title: "Cazador de magia rústico", borderClass: "border-zinc-400/90 shadow-[0_0_12px_rgba(113,113,122,0.25)]", activeClass: "bg-zinc-500/15 text-zinc-400 border-zinc-500", stats: { vel: "8", pwr: "9", hak: "8" } },
-  { id: "KORO" as const, name: "Koro-sesei", title: "Profesor de plastilina Mach 20", borderClass: "border-yellow-300/90 shadow-[0_0_12px_rgba(253,224,71,0.3)]", activeClass: "bg-yellow-500/15 text-yellow-400 border-yellow-400", stats: { vel: "10", pwr: "7", hak: "9" } }
+  { id: "KORO" as const, name: "Koro-sesei", title: "Profesor de plastilina Mach 20", borderClass: "border-yellow-300/90 shadow-[0_0_12px_rgba(253,224,71,0.3)]", activeClass: "bg-yellow-500/15 text-yellow-400 border-yellow-400", stats: { vel: "10", pwr: "7", hak: "9" } },
+  { id: "ACE" as const, name: "Eiz", title: "Puño de carbón ardiente", borderClass: "border-orange-500 shadow-[0_0_12px_rgba(249,115,22,0.3)]", activeClass: "bg-orange-500/15 text-orange-400 border-orange-500", stats: { vel: "8", pwr: "9", hak: "8" } },
+  { id: "SHANKS" as const, name: "Sanks", title: "Emperador pelirrojo de imitación", borderClass: "border-rose-600 shadow-[0_0_12px_rgba(225,29,72,0.3)]", activeClass: "bg-rose-500/15 text-rose-400 border-rose-500", stats: { vel: "9", pwr: "10", hak: "10" } }
 ];
 
 export const getHenchmanInfo = (stageId: number, bossName: string, count: number, playerCharId?: FighterId) => {
@@ -165,7 +168,7 @@ export default function App() {
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       }
     } catch (e) {}
-    return ["LUFFY", "ZORO"]; // Luffy and Zoro unlocked from start
+    return ["LUFFY", "ZORO", "ACE", "SHANKS"]; // Luffy, Zoro, Ace and Shanks unlocked from start
   });
   const [completedStageIds, setCompletedStageIds] = useState<number[]>(() => {
     try {
@@ -188,6 +191,21 @@ export default function App() {
     } catch (e) {}
     return "normal";
   });
+
+  // --- ADAPTACIÓN MÓVIL (CONTROLES TÁCTILES) ---
+  const [showMobileControls, setShowMobileControls] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem("onepiece_show_mobile_controls");
+      if (saved) return saved === "true";
+      
+      if (typeof window !== "undefined") {
+        return /Mobi|Android|iPhone|iPad|Macintosh/i.test(navigator.userAgent) || window.innerWidth < 1024 || ('ontouchstart' in window);
+      }
+    } catch (e) {}
+    return false;
+  });
+  const [isWeaponNearby, setIsWeaponNearby] = useState<boolean>(false);
+  const [hasEquippedWeaponState, setHasEquippedWeaponState] = useState<boolean>(false);
 
   // --- CONFIRMACIONES DE REINICIAR (REEMPLAZO DE WINDOW.CONFIRM/ALERT DEBIDO AL IFRAME) ---
   const [showResetConfirm, setShowResetConfirm] = useState(false);
@@ -291,6 +309,15 @@ export default function App() {
   const weaponsRef = useRef<WeaponOnGround[]>([]);
   const equippedWeaponRef = useRef<WeaponOnGround | null>(null);
   const [equippedWeapon, setEquippedWeapon] = useState<WeaponOnGround | null>(null);
+
+  // --- FINISH THEM & FATALITY STATES ---
+  const [finishThemTimeLeft, setFinishThemTimeLeft] = useState<number>(0);
+  const [fatalityActive, setFatalityActive] = useState<boolean>(false);
+  const [fatalityMessage, setFatalityMessage] = useState<string>("");
+  const [fatalityAttackerId, setFatalityAttackerId] = useState<FighterId | null>(null);
+  const fatalityActiveRef = useRef<boolean>(false);
+  const fatalityAttackerIsPlayerRef = useRef<boolean>(true);
+  const fatalityTimerRef = useRef<number>(0);
   const hadInitialWeaponSpawnRef = useRef(false);
   const playerSpikeCooldownRef = useRef(0);
   const aiSpikeCooldownRef = useRef(0);
@@ -440,19 +467,40 @@ export default function App() {
   // --- CREACIÓN DE PARTÍCULAS ---
   const createExplosion = (x: number, y: number, color: string, count: number, type: Particle["type"]) => {
     for (let i = 0; i < count; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const speed = 2 + Math.random() * 8;
+      let angle = Math.random() * Math.PI * 2;
+      let speed = 2 + Math.random() * 8;
+      let particleColor = color;
+      let radius = type === "smoke" ? 10 + Math.random() * 15 : 2 + Math.random() * 4;
+      let maxLife = type === "smoke" ? 30 + Math.random() * 20 : 15 + Math.random() * 15;
+      let vx = Math.cos(angle) * speed;
+      let vy = Math.sin(angle) * speed - (type === "smoke" ? 1 : 0);
+
+      if (type === "blood") {
+        // Spray de sangre realista hacia arriba y hacia afuera (salpicadura)
+        angle = -Math.PI * 0.15 - Math.random() * Math.PI * 0.7; // Ángulo ascendente
+        speed = 3 + Math.random() * 7;
+        vx = Math.cos(angle) * speed;
+        vy = Math.sin(angle) * speed;
+        // Tamaños variados para gotas finas y gruesas
+        radius = 1.5 + Math.random() * 3.5;
+        // Variación orgánica de tonos rojos y carmesí para dar sensación de profundidad
+        const bloodColors = ["#8b0000", "#a30000", "#b22222", "#9e1b1b", "#d01c1c"];
+        particleColor = bloodColors[Math.floor(Math.random() * bloodColors.length)];
+        // Más tiempo de vida para que puedan caer al suelo antes de desvanecerse
+        maxLife = 35 + Math.random() * 25;
+      }
+
       particlesRef.current.push({
         id: nextParticleIdRef.current++,
         x,
         y,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed - (type === "smoke" ? 1 : 0),
-        radius: type === "smoke" ? 10 + Math.random() * 15 : 2 + Math.random() * 4,
-        color,
+        vx,
+        vy,
+        radius,
+        color: particleColor,
         alpha: 1,
         life: 0,
-        maxLife: type === "smoke" ? 30 + Math.random() * 20 : 15 + Math.random() * 15,
+        maxLife,
         type
       });
     }
@@ -469,6 +517,9 @@ export default function App() {
       createExplosion(x, y, "rgba(255,255,255,0.8)", 6, "smoke");
       return;
     }
+
+    // SIEMPRE generar partículas de sangre salpicando con física si el golpe conecta y no se bloquea
+    createExplosion(x, y, "#d01c1c", 16, "blood");
 
     if (attackerId === "G5") {
       // Gear 5: Rayos dorados divinos, nubes cómicas y chispas de luz celestial
@@ -526,12 +577,141 @@ export default function App() {
       createExplosion(x, y, "#eab308", 18, "spark");
       createExplosion(x, y, "#ffffff", 10, "spark");
       createExplosion(x, y, "rgba(234,179,8,0.3)", 8, "smoke");
+    } else if (attackerId === "ACE") {
+      // Ace: Destellos de fuego ardiente y humo negro
+      createExplosion(x, y, "#e67e22", 16, "spark");
+      createExplosion(x, y, "#f1c40f", 12, "spark");
+      createExplosion(x, y, "rgba(80,80,80,0.7)", 8, "smoke");
+    } else if (attackerId === "SHANKS") {
+      // Shanks: Rayos de Haki de Conquistador carmesí y negro
+      createExplosion(x, y, "#ff1a40", 18, "spark");
+      createExplosion(x, y, "#000000", 12, "haki");
+      createExplosion(x, y, "rgba(40,10,20,0.6)", 8, "smoke");
+    } else {
+      // General: Destellos y humo para cualquier otro atacante
+      createExplosion(x, y, "#eab308", 14, "spark");
+      createExplosion(x, y, "rgba(255,255,255,0.7)", 6, "smoke");
     }
   };
 
   // --- EFECTO DE IMPACTO ESPECIAL CELESTIAL ---
   const triggerSpecialFlash = () => {
     screenFlashRef.current = 0.85; // Destello de pantalla temporal
+  };
+
+  // --- SECUENCIA DE FATALITY ESPECIAL ---
+  const triggerFatalitySequence = (attackerIsPlayer: boolean = true) => {
+    const player = playerRef.current;
+    const ai = aiRef.current;
+    
+    const attacker = attackerIsPlayer ? player : ai;
+    const victim = attackerIsPlayer ? ai : player;
+    
+    if (!victim.isFinishThemDizzy || fatalityActiveRef.current) return;
+    
+    fatalityActiveRef.current = true;
+    fatalityAttackerIsPlayerRef.current = attackerIsPlayer;
+    setFatalityActive(true);
+    fatalityTimerRef.current = 180; // 3 segundos a 60 FPS
+    
+    // Guardar posiciones anteriores para efectos visuales de teletransporte
+    const prevPlayerX = player.x;
+    const prevPlayerY = player.y;
+    const prevAiX = ai.x;
+    const prevAiY = ai.y;
+
+    const isLargeStage = !!(onlineMatchState?.isMultiplayer || gameMode === "arcade");
+    const currentStageWidth = isLargeStage ? LARGE_STAGE_WIDTH : STAGE_WIDTH;
+    const centerX = currentStageWidth / 2;
+
+    // Teletransportar a ambos luchadores al centro de la arena de cara a cara
+    if (attackerIsPlayer) {
+      player.x = centerX - 80;
+      ai.x = centerX + 80;
+      player.facing = "right";
+      ai.facing = "left";
+    } else {
+      ai.x = centerX - 80;
+      player.x = centerX + 80;
+      ai.facing = "right";
+      player.facing = "left";
+    }
+    player.y = 480;
+    ai.y = 480;
+
+    // Detener cualquier velocidad
+    player.vx = 0;
+    player.vy = 0;
+    ai.vx = 0;
+    ai.vy = 0;
+
+    // Efectos de humo/rayos en las posiciones anteriores (desvanecimiento)
+    createExplosion(prevPlayerX, prevPlayerY - 50, "#ffffff", 15, "smoke");
+    createExplosion(prevPlayerX, prevPlayerY - 50, "#00ccff", 10, "lightning");
+    createExplosion(prevAiX, prevAiY - 50, "#ffffff", 15, "smoke");
+    createExplosion(prevAiX, prevAiY - 50, "#ff3300", 10, "lightning");
+
+    // Efectos de humo/rayos en las nuevas posiciones en el centro (aparición)
+    createExplosion(player.x, player.y - 50, "#ffffff", 20, "smoke");
+    createExplosion(player.x, player.y - 50, "#00ccff", 15, "lightning");
+    createExplosion(ai.x, ai.y - 50, "#ffffff", 20, "smoke");
+    createExplosion(ai.x, ai.y - 50, "#ff3300", 15, "lightning");
+    
+    // Configurar mensajes épicos por personaje
+    let msg = "¡FATALITY SUPREMO!";
+    if (attacker.id === "G5") {
+      msg = "¡FATALITY DIVINA! GOMU GOMU NO GIGANT BLAST ⚡️";
+    } else if (attacker.id === "G4") {
+      msg = "¡FATALITY COLOSAL! GOMU GOMU NO KING COBRA 🐍";
+    } else if (attacker.id === "LUFFY") {
+      msg = "¡FATALITY DE GOMA! GOMU GOMU NO JET GATLING ☄️";
+    } else if (attacker.id === "ZORO") {
+      msg = "¡FATALITY DEL REY DEL INFIERNO! TRIPLE CORTE CELESTIAL ENMA ⚔️";
+    } else if (attacker.id === "SANJI") {
+      msg = "¡FATALITY DE FUEGO! DIABLE JAMBE: CONCASSÉ INFERNAL 🔥";
+    } else if (attacker.id === "CHOPPER") {
+      msg = "¡FATALITY MÉDICO! IMPACTO DE CEREZO DE RUNDOWN 🌸";
+    } else if (attacker.id === "NAMI") {
+      msg = "¡FATALITY DE TRUENOS! GRAN TORMENTA DE ZEUS ⚡️";
+    } else if (attacker.id === "USOPP") {
+      msg = "¡FATALITY DE FRANCOTIRADOR! ESTRELLA VERDE RAPTOR INFERNAL 🌱";
+    } else if (attacker.id === "ROBIN") {
+      msg = "¡FATALITY DE MIL FLORES! MIL FLEUR GIGANTE GIGA SLAM 🧤";
+    } else if (attacker.id === "FRANKY") {
+      msg = "¡FATALITY DE COLA! RADICAL DESTRUCTOR BEAM 🦾";
+    } else if (attacker.id === "BROOK") {
+      msg = "¡FATALITY MUSICAL! CANCIÓN DE LOS TRES PASOS AL ACORDE SOLITARIO 🎻";
+    } else if (attacker.id === "JINBE") {
+      msg = "¡FATALITY GYOJIN! PUÑO DE AGUA DE LA ARENA COMPLETA 🌊";
+    } else if (attacker.id === "ACE") {
+      msg = "¡FATALITY ARDIENTE! GRAN COMETA DE FUEGO DAISHINKI 🔥";
+    } else if (attacker.id === "SHANKS") {
+      msg = "¡FATALITY DE EMPERADOR! TAJO EXTENSO HAKI DE CONQUISTADOR 👑";
+    } else if (attacker.id === "DEKU") {
+      msg = "¡FATALITY HEROICO! DETROIT SMASH AL 100% 💥";
+    } else if (attacker.id === "GOKU") {
+      msg = "¡FATALITY SAIYAN! SUPREMO KAMEHAMEHA DIVINO 🌌";
+    } else if (attacker.id === "ASTA") {
+      msg = "¡FATALITY ANTIMAGIA! CORTE DEL CAZADOR DE DEMONIOS EXTREMO 🛡️";
+    } else if (attacker.id === "KORO") {
+      msg = "¡FATALITY DE MACH 20! SALVA DE TENTÁCULOS DE ALTA VELOCIDAD 👨‍🏫";
+    }
+    
+    setFatalityMessage(msg);
+    setFatalityAttackerId(attacker.id);
+    
+    // Sonidos devastadores y flashes continuos
+    sounds.playSpecial();
+    sounds.playHit();
+    screenFlashRef.current = 1.0;
+    cameraShakeRef.current = 30;
+    
+    // Primera explosión masiva
+    const tx = victim.x;
+    const ty = victim.y - 70;
+    createExplosion(tx, ty, "#d01c1c", 100, "blood");
+    createExplosion(tx, ty, "#ff1a40", 40, "spark");
+    createExplosion(tx, ty, "rgba(20,20,20,0.8)", 30, "smoke");
   };
 
   // --- COMBOS SISTEMA ---
@@ -734,7 +914,7 @@ export default function App() {
 
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
     const host = window.location.host;
-    const wsUrl = `${protocol}//${host}`;
+    const wsUrl = `${protocol}//${host}/ws`;
     
     let ws: WebSocket;
     try {
@@ -743,7 +923,7 @@ export default function App() {
     } catch (err) {
       setOnlineMatchState(prev => prev ? {
         ...prev,
-        errorMsg: "Error de red: No se pudo instanciar el socket."
+        errorMsg: "Error de red: No se pudo instanciar el socket en /ws."
       } : null);
       return;
     }
@@ -1153,15 +1333,25 @@ export default function App() {
       }
     };
 
-    ws.onerror = () => {
+    ws.onerror = (err) => {
+      console.error("WebSocket Error:", err);
       setOnlineMatchState(prev => prev ? {
         ...prev,
-        errorMsg: "Error de red: Falló la conexión con el servidor de batalla."
+        errorMsg: "Error de red: No se pudo conectar al servidor de batalla en esta URL."
       } : null);
     };
 
-    ws.onclose = () => {
-      // Teardown discreto
+    ws.onclose = (event) => {
+      console.warn("WebSocket Closed:", event);
+      setOnlineMatchState(prev => {
+        if (prev && (prev.isWaitingForOpponent || !prev.errorMsg)) {
+          return {
+            ...prev,
+            errorMsg: `Desconectado del servidor de batalla (Cód: ${event.code || '1006'}). Asegúrate de estar en una conexión estable.`
+          };
+        }
+        return prev;
+      });
     };
   };
 
@@ -1188,10 +1378,28 @@ export default function App() {
   useEffect(() => {
     if (currentScreen !== "battle") return;
 
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
+    const mainCanvas = canvasRef.current;
+    if (!mainCanvas) return;
+    const mainCtx = mainCanvas.getContext("2d");
+    if (!mainCtx) return;
+
+    // Crear el lienzo fuera de pantalla principal (1024x576) para mantener toda la lógica de dibujo intacta
+    const offscreenCanvas = document.createElement("canvas");
+    offscreenCanvas.width = 1024;
+    offscreenCanvas.height = 576;
+    const ctx = offscreenCanvas.getContext("2d");
     if (!ctx) return;
+
+    // Crear el lienzo de pixelación de baja resolución (384x216) para dar un efecto retro pixel art real
+    const pixelationCanvas = document.createElement("canvas");
+    pixelationCanvas.width = 384; // 16:9 retro resolution (384x216)
+    pixelationCanvas.height = 216;
+    const pixelationCtx = pixelationCanvas.getContext("2d");
+    if (!pixelationCtx) return;
+
+    // Redefinimos localmente la variable 'canvas' para que apunte al offscreenCanvas
+    // de forma que las llamadas a canvas.width y canvas.height sigan operando a 1024x576 sin romper físicas ni cámara
+    const canvas = offscreenCanvas;
 
     const player = playerRef.current;
     const ai = aiRef.current;
@@ -1417,6 +1625,12 @@ export default function App() {
     };
 
     const gameLoop = () => {
+      // Variables de alcance superior para evitar errores de ámbito en modo Fatality cinematográfico
+      let currentStageWidth = STAGE_WIDTH;
+      let isCoop = false;
+      let team1: Fighter[] = [];
+      let team2: Fighter[] = [];
+
       // Helper para IA de aliados y enemigos secundarios
       const updateBotAI = (bot: Fighter, target: Fighter) => {
         if (bot.state === FighterState.KO || target.state === FighterState.KO || bot.hitstun > 0) {
@@ -1474,8 +1688,9 @@ export default function App() {
         }
       };
 
-      // 1. MANEJAR ENTRADAS DEL JUGADOR O LÓGICA DE BOT PARA EL JUGADOR
-      const activeIdx = onlineMatchState?.activeMyIndex || 0;
+      if (!fatalityActiveRef.current) {
+        // 1. MANEJAR ENTRADAS DEL JUGADOR O LÓGICA DE BOT PARA EL JUGADOR
+        const activeIdx = onlineMatchState?.activeMyIndex || 0;
       const isPlayerBot = !!(onlineMatchState?.isMultiplayer && onlineTeamBots[activeIdx]);
 
       if (isPlayerBot) {
@@ -1565,6 +1780,14 @@ export default function App() {
       } else {
         // Entrada normal manual por teclado
         const keys = keysPressedRef.current;
+
+        // Lógica de Fatality con tecla Q si el oponente está mareado
+        if (keys["q"]) {
+          if (ai.isFinishThemDizzy) {
+            triggerFatalitySequence();
+          }
+          keys["q"] = false;
+        }
 
         // Movimiento horizontal
         if (keys["a"]) {
@@ -1738,6 +1961,22 @@ export default function App() {
 
       // --- 2. LÓGICA DE IA INTELIGENTE (EL RIVAL SE ADAPTA DINÁMICAMENTE RUMBO AL BOSS, DESACTIVADA EN TRANSMISIÓN MULTIJUGADOR) ---
       if (!onlineMatchState?.isMultiplayer && ai.state !== FighterState.KO && player.state !== FighterState.KO && ai.hitstun === 0) {
+        // Lógica de Fatality para la IA si el jugador está mareado
+        if (player.isFinishThemDizzy && !fatalityActiveRef.current) {
+          const targetDistance = Math.abs(player.x - ai.x);
+          if (targetDistance > 130) {
+            if (player.x < ai.x) {
+              ai.moveLeft();
+            } else {
+              ai.moveRight();
+            }
+          } else {
+            ai.stopMoving();
+            triggerFatalitySequence(false); // La IA ejecuta la Fatality (attackerIsPlayer = false)
+          }
+          return;
+        }
+
         const targetDistance = Math.abs(player.x - ai.x);
         
         // La IA responde de forma inteligente
@@ -1860,7 +2099,7 @@ export default function App() {
 
       // --- 3. ACTUALIZAR FÍSICA Y ESTADOS ---
       const isLargeStage = !!(onlineMatchState?.isMultiplayer || gameMode === "arcade");
-      const currentStageWidth = isLargeStage ? LARGE_STAGE_WIDTH : STAGE_WIDTH;
+      currentStageWidth = isLargeStage ? LARGE_STAGE_WIDTH : STAGE_WIDTH;
       const currentObstacles = isLargeStage ? LARGE_ARENA_OBSTACLES : ARENA_OBSTACLES;
 
       player.update(groundY, ai, currentObstacles, currentStageWidth);
@@ -2095,8 +2334,8 @@ export default function App() {
       }
 
       // --- 4. DETECCIÓN DE COLISIONES DE ATAQUES (HITBOXES) EN EQUIPO ---
-      const isCoop = !!onlineMatchState?.isCoop;
-      const team1: Fighter[] = [player];
+      isCoop = !!onlineMatchState?.isCoop;
+      team1 = [player];
       if (isCoop && ai.state !== FighterState.KO) {
         team1.push(ai);
       }
@@ -2106,7 +2345,7 @@ export default function App() {
         }
       });
 
-      const team2: Fighter[] = [];
+      team2 = [];
       if (!isCoop && ai.state !== FighterState.KO) {
         team2.push(ai);
       }
@@ -2288,9 +2527,72 @@ export default function App() {
           createExplosion(ai.x, ai.y - 65, "rgba(255,255,255,0.7)", 10, "smoke");
         }
       }
+      } else {
+        const victim = fatalityAttackerIsPlayerRef.current ? ai : player;
+        const attacker = fatalityAttackerIsPlayerRef.current ? player : ai;
+
+        // En modo Fatality cinematográfico, inmovilizar a los personajes y saltarse controles e IA normales
+        player.vx = 0;
+        player.vy = 0;
+        player.stopMoving();
+        ai.vx = 0;
+        ai.vy = 0;
+        ai.stopMoving();
+        
+        player.tick++;
+        ai.tick++;
+        
+        // Cada 15 frames, simular un golpe brutal con sonidos y efectos masivos de sangre y chispas
+        if (fatalityTimerRef.current % 15 === 0) {
+          sounds.playHit();
+          cameraShakeRef.current = 18;
+          screenFlashRef.current = 0.25;
+          const fx = victim.x + (Math.random() - 0.5) * 30;
+          const fy = victim.y - 70 + (Math.random() - 0.5) * 40;
+          createExplosion(fx, fy, "#d01c1c", 22, "blood");
+          createExplosion(fx, fy, "#ffea00", 12, "spark");
+        }
+        
+        fatalityTimerRef.current--;
+        
+        if (fatalityTimerRef.current <= 0) {
+          fatalityActiveRef.current = false;
+          setFatalityActive(false);
+          victim.state = FighterState.KO;
+          victim.isFinishThemDizzy = false;
+          victim.isExploded = true; // El perdedor ha explotado y no se dibujará
+
+          // ¡EXPLOSIÓN DEVASTADORA FINAL!
+          sounds.playSpecial();
+          sounds.playHit();
+          cameraShakeRef.current = 50;
+          screenFlashRef.current = 1.0;
+
+          // Generar una tormenta masiva de partículas en la posición del enemigo derrotado
+          createExplosion(victim.x, victim.y - 70, "#d01c1c", 180, "blood");       // Sangre brutal
+          createExplosion(victim.x, victim.y - 70, "#ff5500", 75, "spark");        // Fuego ardiente
+          createExplosion(victim.x, victim.y - 70, "rgba(45,45,45,0.9)", 50, "smoke"); // Humo denso
+          createExplosion(victim.x, victim.y - 70, "#ffd700", 25, "lightning");    // Destellos finales
+
+          handleGameOver(attacker);
+          return;
+        }
+      }
 
       // --- 5. ACTUALIZAR PARTÍCULAS ---
       particlesRef.current = particlesRef.current.filter(p => {
+        if (p.type === "blood") {
+          // Gravedad real para las partículas de sangre para que caigan en arco
+          p.vy += 0.35;
+          // Resistencia del aire horizontal
+          p.vx *= 0.98;
+          // Si toca el nivel del suelo, salpica y se desliza
+          if (p.y >= 480) {
+            p.y = 480;
+            p.vy = 0;
+            p.vx *= 0.7; // Fricción muy alta al impactar el suelo
+          }
+        }
         p.x += p.vx;
         p.y += p.vy;
         p.life++;
@@ -2409,12 +2711,41 @@ export default function App() {
 
       ctx.restore();
 
+      // --- 6.5 ACOPLAR EFECTO PIXEL ART RETRO ---
+      // 1. Limpiar el lienzo de pixelación de baja resolución
+      pixelationCtx.clearRect(0, 0, pixelationCanvas.width, pixelationCanvas.height);
+      // 2. Dibujar la pantalla de alta resolución (1024x576) reducida al tamaño retro (384x216), aplastando los píxeles
+      pixelationCtx.drawImage(offscreenCanvas, 0, 0, pixelationCanvas.width, pixelationCanvas.height);
+      // 3. Dibujar el lienzo reducido de vuelta en el canvas visible principal (1024x576) con suavizado desactivado para pixelado nítido
+      mainCtx.imageSmoothingEnabled = false;
+      // @ts-ignore
+      mainCtx.mozImageSmoothingEnabled = false;
+      // @ts-ignore
+      mainCtx.webkitImageSmoothingEnabled = false;
+      // @ts-ignore
+      mainCtx.msImageSmoothingEnabled = false;
+      
+      mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
+      mainCtx.drawImage(pixelationCanvas, 0, 0, mainCanvas.width, mainCanvas.height);
+
       // --- 7. SINCRONIZAR HUD CON ESTADO REACTIVO ---
       // Evitamos re-renders totales de React a 60 FPS actualizando solo elementos puntuales
       setPlayerHealth(player.health);
       setPlayerEnergy(player.energy);
       setAiHealth(ai.health);
       setAiEnergy(ai.energy);
+
+      const nearbyWeapon = weaponsRef.current.some(wpn => Math.abs(wpn.x - player.x) < 80);
+      setIsWeaponNearby(prev => (prev !== nearbyWeapon ? nearbyWeapon : prev));
+
+      const hasEquipped = !!player.equippedWeapon;
+      setHasEquippedWeaponState(prev => (prev !== hasEquipped ? hasEquipped : prev));
+
+      if (ai.isFinishThemDizzy) {
+        setFinishThemTimeLeft(Math.ceil(ai.hitstun / 60));
+      } else {
+        setFinishThemTimeLeft(0);
+      }
 
       // Verificar KO
       const simultaneous = !!onlineMatchState?.simultaneous;
@@ -2909,6 +3240,21 @@ export default function App() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fill();
+      } else if (p.type === "blood") {
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = "rgba(100, 0, 0, 0.6)";
+        ctx.shadowBlur = p.radius * 1.5;
+        ctx.beginPath();
+        const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+        if (speed > 1.2) {
+          // Dibujar la gota estirada en la dirección del movimiento para dar sensación de velocidad cinematográfica
+          const angle = Math.atan2(p.vy, p.vx);
+          ctx.ellipse(p.x, p.y, p.radius * 1.8, p.radius * 0.85, angle, 0, Math.PI * 2);
+        } else {
+          // En reposo o deslizamiento lento, dibujar una mancha salpicada circular en el suelo
+          ctx.arc(p.x, p.y, p.radius * 1.2, 0, Math.PI * 2);
+        }
+        ctx.fill();
       } else {
         // Chispas o estrellas normales
         ctx.fillStyle = p.color;
@@ -2922,7 +3268,7 @@ export default function App() {
   }
 
   // --- METODOS DE COMBATE EN PANTALLA ---
-  const handleVirtualButton = (action: "fast" | "kick" | "special" | "block_start" | "block_end" | "jump" | "left" | "right" | "stop") => {
+  const handleVirtualButton = (action: "fast" | "kick" | "special" | "block_start" | "block_end" | "jump" | "left" | "right" | "stop" | "crouch_start" | "crouch_end" | "pickup" | "drop" | "weapon" | "fatality") => {
     const keys = keysPressedRef.current;
     
     if (action === "left") {
@@ -2937,6 +3283,10 @@ export default function App() {
     } else if (action === "jump") {
       keys["w"] = true;
       setTimeout(() => { keys["w"] = false; }, 80);
+    } else if (action === "crouch_start") {
+      keys["s"] = true;
+    } else if (action === "crouch_end") {
+      keys["s"] = false;
     } else if (action === "block_start") {
       keys["space"] = true;
     } else if (action === "block_end") {
@@ -2950,6 +3300,21 @@ export default function App() {
     } else if (action === "special") {
       keys["l"] = true;
       setTimeout(() => { keys["l"] = false; }, 80);
+    } else if (action === "pickup") {
+      keys["m"] = true;
+      setTimeout(() => { keys["m"] = false; }, 80);
+    } else if (action === "drop") {
+      keys["n"] = true;
+      setTimeout(() => { keys["n"] = false; }, 80);
+    } else if (action === "weapon") {
+      keys["h"] = true;
+      setTimeout(() => { keys["h"] = false; }, 80);
+    } else if (action === "fatality") {
+      if (aiRef.current?.isFinishThemDizzy) {
+        triggerFatalitySequence();
+      } else if (playerRef.current?.isFinishThemDizzy) {
+        triggerFatalitySequence(false);
+      }
     }
   };
 
@@ -3086,6 +3451,39 @@ export default function App() {
                 </div>
               </div>
 
+              {/* CONTROLES TÁCTILES MÓVILES */}
+              <div className="flex flex-col gap-1 w-full md:w-auto border-t border-violet-500/10 pt-2.5 md:pt-0 md:border-t-0">
+                <span className="text-[10px] font-black text-[#ffe680] font-mono tracking-widest uppercase flex items-center gap-1.5">
+                  <Smartphone className="w-3.5 h-3.5 text-[#ffe680]" /> CONTROLES EN PANTALLA (MÓVIL / IFRAME):
+                </span>
+                <div className="flex gap-1.5 mt-1">
+                  {[
+                    { id: false, label: "Desactivados" },
+                    { id: true, label: "Activados 📱" }
+                  ].map((option) => {
+                    const isSelected = showMobileControls === option.id;
+                    return (
+                      <button
+                        key={`mobile-ctrl-${option.id}`}
+                        type="button"
+                        onClick={() => {
+                          setShowMobileControls(option.id);
+                          localStorage.setItem("onepiece_show_mobile_controls", String(option.id));
+                          sounds.playRubber();
+                        }}
+                        className={`px-3 py-1.5 rounded-lg text-[11px] font-mono font-bold border transition-all duration-300 cursor-pointer ${
+                          isSelected 
+                            ? "bg-[#ffe680]/20 text-[#ffe680] border-[#ffe680]/50 shadow-[0_0_8px_rgba(255,230,128,0.25)]" 
+                            : "bg-black/40 border-white/5 text-[#a090c0] hover:bg-white/5 hover:text-white"
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Botón de Reinicio para Modo Historia */}
               <div className="shrink-0 flex items-center justify-end w-full md:w-auto self-stretch md:self-center">
                 <button
@@ -3193,7 +3591,7 @@ export default function App() {
                       <Map className="w-4 h-4 text-[#ffe680]" /> MAPA DE LA HISTORIA (PULSA PARA COMBATIR):
                     </span>
                     <span className="text-[11px] font-mono text-white/50">
-                      Unlocks: {unlockedCharacters.length} / 13 Combatientes
+                      Unlocks: {unlockedCharacters.length} / 19 Combatientes
                     </span>
                   </div>
 
@@ -4339,99 +4737,316 @@ export default function App() {
                 width={1024}
                 height={576}
                 className="w-full max-h-[calc(100vh-160px)] h-auto object-contain aspect-[16/9] block"
+                style={{
+                  imageRendering: "pixelated",
+                  // @ts-ignore
+                  msImageRendering: "pixelated",
+                  // @ts-ignore
+                  WebkitFontSmoothing: "none",
+                  // @ts-ignore
+                  MozOsxFontSmoothing: "none"
+                }}
               />
 
-              {/* Botones virtuales flotantes para dispositivos táctiles */}
-              <div className="absolute bottom-6 left-6 right-6 flex justify-between pointer-events-none md:opacity-40 hover:opacity-100 transition-opacity gap-4 select-none">
-                
-                {/* Pad de movimiento izquierdo */}
-                <div className="flex gap-2 pointer-events-auto">
-                  <button 
-                    onMouseDown={() => handleVirtualButton("left")}
-                    onMouseUp={() => handleVirtualButton("stop")}
-                    onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("left"); }}
-                    onTouchEnd={(e) => { e.preventDefault(); handleVirtualButton("stop"); }}
-                    className="w-14 h-14 bg-black/60 active:bg-[#ffe680]/90 active:text-black border-2 border-white/20 hover:border-white/40 text-white rounded-2xl flex items-center justify-center font-extrabold text-lg shadow-lg active:scale-95 transition-all"
-                  >
-                    A
-                  </button>
-                  <button 
-                    onMouseDown={() => handleVirtualButton("jump")}
-                    onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("jump"); }}
-                    className="w-14 h-14 bg-black/60 active:bg-[#ffe680]/90 active:text-black border-2 border-white/20 hover:border-white/40 text-white rounded-2xl flex items-center justify-center font-extrabold text-lg shadow-lg active:scale-95 transition-all"
-                  >
-                    W
-                  </button>
-                  <button 
-                    onMouseDown={() => handleVirtualButton("right")}
-                    onMouseUp={() => handleVirtualButton("stop")}
-                    onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("right"); }}
-                    onTouchEnd={(e) => { e.preventDefault(); handleVirtualButton("stop"); }}
-                    className="w-14 h-14 bg-black/60 active:bg-[#ffe680]/90 active:text-black border-2 border-white/20 hover:border-white/40 text-white rounded-2xl flex items-center justify-center font-extrabold text-lg shadow-lg active:scale-95 transition-all"
-                  >
-                    D
-                  </button>
-                  <button 
-                    onMouseDown={() => handleVirtualButton("block_start")}
-                    onMouseUp={() => handleVirtualButton("block_end")}
-                    onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("block_start"); }}
-                    onTouchEnd={(e) => { e.preventDefault(); handleVirtualButton("block_end"); }}
-                    className="px-4 h-14 bg-black/60 active:bg-[#ffe680]/90 active:text-black border-2 border-white/20 hover:border-white/40 text-xs text-white rounded-2xl flex items-center justify-center font-extrabold shadow-lg active:scale-95 transition-all"
-                    title="Mantener para bloquear ataques"
-                  >
-                    DEF
-                  </button>
-                </div>
+              {/* OVERLAYS DE FINISH THEM Y FATALITY */}
+              {aiRef.current?.isFinishThemDizzy && !fatalityActive && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/40 pointer-events-none z-30 animate-fade-in">
+                  <div className="text-red-500 font-extrabold text-5xl md:text-7xl uppercase tracking-wider select-none animate-bounce filter drop-shadow-[0_5px_15px_rgba(0,0,0,0.9)] font-mono">
+                    FINISH THEM!
+                  </div>
+                  
+                  {/* Dynamic remaining seconds countdown badge */}
+                  <div className="mt-2 bg-red-600/90 text-white font-mono font-black text-2xl px-4 py-1.5 rounded-full border-2 border-white shadow-[0_0_15px_rgba(255,0,0,0.6)] flex items-center gap-2 select-none">
+                    <span className="w-2.5 h-2.5 bg-white rounded-full animate-ping"></span>
+                    <span>TIEMPO: {finishThemTimeLeft}s</span>
+                  </div>
 
-                {/* Pad de ataques derecho */}
-                <div className="flex gap-2 pointer-events-auto">
-                  <button 
-                    onMouseDown={() => handleVirtualButton("fast")}
-                    onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("fast"); }}
-                    className="w-14 h-14 bg-red-950/60 active:bg-red-500 border-2 border-[#ff3c69]/40 text-[#ff3c69] hover:text-white rounded-2xl flex items-center justify-center font-mono font-extrabold text-base shadow-lg active:scale-95 transition-all"
-                    title="Golpe rápido (J)"
-                  >
-                    PUN
-                  </button>
-                  <button 
-                    onMouseDown={() => handleVirtualButton("kick")}
-                    onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("kick"); }}
-                    className="w-14 h-14 bg-orange-950/60 active:bg-orange-500 border-2 border-amber-500/40 text-amber-400 hover:text-white rounded-2xl flex items-center justify-center font-mono font-extrabold text-base shadow-lg active:scale-95 transition-all"
-                    title="Pisotón elástico (K)"
-                  >
-                    KIC
-                  </button>
-                  <button 
-                    onMouseDown={() => handleVirtualButton("special")}
-                    onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("special"); }}
-                    className={`w-14 h-14 rounded-2xl flex items-center justify-center font-mono font-extrabold text-base shadow-lg active:scale-95 transition-all border-2 ${
-                      playerEnergy >= 35 
-                        ? "bg-purple-900/80 border-purple-400 text-purple-200 animate-pulse" 
-                        : "bg-black/40 border-white/10 text-white/20"
-                    }`}
-                    title="Gran ataque de rayo (L) - ¡Requiere 35%!"
-                  >
-                    SPC
-                  </button>
+                  <div className="mt-4 bg-black/90 text-[#ffe680] border border-[#ffc400]/40 px-5 py-2.5 rounded-2xl text-xs md:text-sm font-bold uppercase tracking-widest font-mono text-center flex flex-col gap-1 shadow-2xl">
+                    <div>Presiona <span className="bg-[#ffe680] text-black px-2 py-0.5 rounded font-black text-sm">Q</span> para lanzar el FATALITY</div>
+                    <div className="text-[10px] text-white/60">O golpea para un KO rápido</div>
+                  </div>
                 </div>
+              )}
 
-              </div>
+              {playerRef.current?.isFinishThemDizzy && !fatalityActive && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-red-950/40 pointer-events-none z-30 animate-fade-in">
+                  <div className="text-red-600 font-extrabold text-4xl md:text-6xl uppercase tracking-wider select-none animate-pulse filter drop-shadow-[0_5px_15px_rgba(0,0,0,0.9)] font-mono text-center px-4">
+                    ¡ESTÁS MAREADO!
+                  </div>
+                  
+                  {/* Dynamic remaining seconds countdown badge */}
+                  <div className="mt-2 bg-red-600 text-white font-mono font-black text-xl px-4 py-1.5 rounded-full border border-white shadow-[0_0_15px_rgba(255,0,0,0.6)] flex items-center gap-2 select-none">
+                    <span className="w-2.5 h-2.5 bg-white rounded-full animate-ping"></span>
+                    <span>¿SOBREVIVIRÁS? {finishThemTimeLeft}s</span>
+                  </div>
+
+                  <div className="mt-4 bg-black/95 text-red-400 border border-red-700/50 px-5 py-2.5 rounded-2xl text-xs md:text-sm font-bold uppercase tracking-widest font-mono text-center max-w-[90vw] shadow-2xl">
+                    ¡EL ENEMIGO VIENE A REALIZAR SU FATALITY!
+                  </div>
+                </div>
+              )}
+
+              {fatalityActive && (
+                <div className="absolute inset-0 flex flex-col items-center justify-between bg-gradient-to-b from-red-950/40 via-transparent to-red-950/40 pointer-events-none z-30">
+                  {/* Cinematic Black Bars */}
+                  <div className="w-full h-10 md:h-14 bg-black border-b-2 border-red-500 flex items-center justify-center">
+                    <div className="text-red-500 font-black tracking-widest uppercase text-xs md:text-sm font-mono animate-pulse">
+                      {fatalityAttackerIsPlayerRef.current ? "⚡ SECUENCIA DE FATALITY CINEMÁTICA EN CURSO ⚡" : "⚠️ ¡FATALITY ENEMIGO EN CURSO! ⚠️"}
+                    </div>
+                  </div>
+                  
+                  <div className="text-center">
+                    <div className="text-red-500 font-black text-2xl md:text-4xl uppercase tracking-widest bg-black/90 border-2 border-red-600 px-6 py-4 rounded-3xl shadow-[0_0_35px_rgba(255,0,0,0.5)] max-w-[90vw] animate-pulse">
+                      {fatalityMessage}
+                    </div>
+                  </div>
+
+                  <div className="w-full h-10 md:h-14 bg-black border-t-2 border-red-500 flex items-center justify-center">
+                    <div className="text-red-400 font-mono text-[10px] md:text-xs">
+                      {fatalityAttackerIsPlayerRef.current ? "LA DERROTA DEL ENEMIGO ES INMINENTE" : "TU DERROTA ES INMINENTE"}
+                    </div>
+                  </div>
+                </div>
+              )}
+
             </div>
+
+            {/* CONTROLES TÁCTILES REDISEÑADOS PARA MÓVIL (FUERA DEL CANVAS PARA NO TAPAR LA PELEA) */}
+            {showMobileControls && (
+              <div className="w-full bg-gradient-to-b from-[#120a23]/95 to-[#0b0515]/95 border-2 border-[#35215c] p-4 rounded-3xl flex flex-col gap-3 select-none z-30 shadow-[0_10px_35px_rgba(0,0,0,0.5)]">
+                {/* Cabecera del control con botón para ocultar rápido */}
+                <div className="flex justify-between items-center border-b border-white/5 pb-2 text-[10px] text-white/40 font-mono">
+                  <span className="flex items-center gap-1">
+                    <Smartphone className="w-3.5 h-3.5 text-[#ffe680]" /> MANDO ARCADE TÁCTIL (ONE PIECE FIGHTER)
+                  </span>
+                  <button
+                    onClick={() => {
+                      setShowMobileControls(false);
+                      localStorage.setItem("onepiece_show_mobile_controls", "false");
+                      sounds.playSwish();
+                    }}
+                    className="px-2 py-0.5 rounded border border-white/10 hover:border-white/30 text-white/50 hover:text-white/80 transition-all text-[9px] uppercase cursor-pointer"
+                  >
+                    Ocultar Mandos ✕
+                  </button>
+                </div>
+
+                <div className="flex flex-col sm:flex-row justify-between items-stretch gap-6">
+                  {/* Bloque Izquierdo: Dirección & Defensa */}
+                  <div className="flex-1 flex flex-col items-center justify-center gap-3">
+                    <div className="text-[10px] font-mono font-bold text-slate-400 self-start uppercase tracking-wider">Línea de Movimiento</div>
+                    
+                    <div className="flex items-center gap-2">
+                      {/* Izquierda */}
+                      <button 
+                        onMouseDown={() => handleVirtualButton("left")}
+                        onMouseUp={() => handleVirtualButton("stop")}
+                        onMouseLeave={() => handleVirtualButton("stop")}
+                        onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("left"); }}
+                        onTouchEnd={(e) => { e.preventDefault(); handleVirtualButton("stop"); }}
+                        className="w-14 h-14 bg-black/60 active:bg-[#ffe680] active:text-black border-2 border-white/10 hover:border-white/30 text-white rounded-full flex items-center justify-center font-extrabold text-xl shadow-lg active:scale-90 transition-all cursor-pointer"
+                        title="Mover a la izquierda (A)"
+                      >
+                        ◀
+                      </button>
+                      
+                      {/* Agacharse */}
+                      <button 
+                        onMouseDown={() => handleVirtualButton("crouch_start")}
+                        onMouseUp={() => handleVirtualButton("crouch_end")}
+                        onMouseLeave={() => handleVirtualButton("crouch_end")}
+                        onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("crouch_start"); }}
+                        onTouchEnd={(e) => { e.preventDefault(); handleVirtualButton("crouch_end"); }}
+                        className="w-14 h-14 bg-black/60 active:bg-[#ffe680] active:text-black border-2 border-white/10 hover:border-white/30 text-white rounded-full flex items-center justify-center font-extrabold text-xl shadow-lg active:scale-90 transition-all cursor-pointer"
+                        title="Agacharse (S)"
+                      >
+                        ▼
+                      </button>
+
+                      {/* Derecha */}
+                      <button 
+                        onMouseDown={() => handleVirtualButton("right")}
+                        onMouseUp={() => handleVirtualButton("stop")}
+                        onMouseLeave={() => handleVirtualButton("stop")}
+                        onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("right"); }}
+                        onTouchEnd={(e) => { e.preventDefault(); handleVirtualButton("stop"); }}
+                        className="w-14 h-14 bg-black/60 active:bg-[#ffe680] active:text-black border-2 border-white/10 hover:border-white/30 text-white rounded-full flex items-center justify-center font-extrabold text-xl shadow-lg active:scale-90 transition-all cursor-pointer"
+                        title="Mover a la derecha (D)"
+                      >
+                        ▶
+                      </button>
+                    </div>
+
+                    <div className="flex gap-3 w-full max-w-[240px]">
+                      {/* Saltar */}
+                      <button 
+                        onMouseDown={() => handleVirtualButton("jump")}
+                        onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("jump"); }}
+                        className="flex-1 h-12 bg-indigo-950/40 active:bg-indigo-600 border-2 border-indigo-500/30 active:border-indigo-400 text-indigo-200 active:text-white rounded-xl flex items-center justify-center font-black text-sm uppercase tracking-wider shadow-lg active:scale-95 transition-all cursor-pointer gap-1"
+                        title="Saltar por los aires (W)"
+                      >
+                        <span>▲ SALTAR</span>
+                      </button>
+
+                      {/* Bloquear */}
+                      <button 
+                        onMouseDown={() => handleVirtualButton("block_start")}
+                        onMouseUp={() => handleVirtualButton("block_end")}
+                        onMouseLeave={() => handleVirtualButton("block_end")}
+                        onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("block_start"); }}
+                        onTouchEnd={(e) => { e.preventDefault(); handleVirtualButton("block_end"); }}
+                        className="flex-1 h-12 bg-emerald-950/40 active:bg-emerald-600 border-2 border-emerald-500/30 active:border-emerald-400 text-emerald-200 active:text-white rounded-xl flex items-center justify-center font-black text-sm uppercase tracking-wider shadow-lg active:scale-95 transition-all cursor-pointer gap-1"
+                        title="Bloquear golpes (Espacio)"
+                      >
+                        <span>🛡️ DEF</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Bloque Central: Armas y Fatality Especial */}
+                  <div className="flex flex-col justify-center items-center gap-2.5 min-w-[140px] px-2 border-y sm:border-y-0 sm:border-x border-white/5 py-3 sm:py-0">
+                    <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider">Interactuar</div>
+
+                    {/* Botón de Recoger Arma (M) */}
+                    <button
+                      onMouseDown={() => handleVirtualButton("pickup")}
+                      onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("pickup"); }}
+                      className={`w-full py-2 px-3 rounded-xl border text-xs font-bold transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer ${
+                        isWeaponNearby 
+                          ? "bg-amber-600/80 hover:bg-amber-500 border-amber-400 text-white animate-bounce shadow-[0_0_15px_rgba(245,158,11,0.5)]" 
+                          : "bg-black/40 border-white/5 text-white/20 pointer-events-none"
+                      }`}
+                      title="Recoger arma del suelo (M)"
+                    >
+                      <span>📥 RECOGER ARMA</span>
+                    </button>
+
+                    {/* Botón de Soltar Arma (N) - Solo renderizado si tiene arma equipada */}
+                    {hasEquippedWeaponState && (
+                      <button
+                        onMouseDown={() => handleVirtualButton("drop")}
+                        onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("drop"); }}
+                        className="w-full py-2 px-3 rounded-xl border border-red-500/20 bg-red-950/30 hover:bg-red-900/40 text-red-300 hover:text-red-200 text-xs font-bold transition-all duration-200 flex items-center justify-center gap-1.5 cursor-pointer active:scale-95"
+                        title="Soltar arma equipada (N)"
+                      >
+                        <span>📤 SOLTAR ARMA</span>
+                      </button>
+                    )}
+
+                    {/* BOTÓN GIGANTE DE FATALITY - Solo renderizado si el oponente o jugador está mareado */}
+                    {(aiRef.current?.isFinishThemDizzy || playerRef.current?.isFinishThemDizzy) && (
+                      <button
+                        onMouseDown={() => handleVirtualButton("fatality")}
+                        onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("fatality"); }}
+                        className="w-full py-3 px-4 bg-red-600 hover:bg-red-500 active:bg-red-700 border-2 border-red-400 text-white rounded-2xl flex items-center justify-center font-black text-xs uppercase tracking-widest shadow-[0_0_25px_rgba(239,68,68,0.8)] animate-pulse active:scale-95 transition-all duration-150 cursor-pointer text-center"
+                        title="¡EJECUTAR FATALITY BRUTAL! (Q)"
+                      >
+                        💥 ¡FATALITY! 💥
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Bloque Derecho: Combate & Ataques */}
+                  <div className="flex-1 flex flex-col items-center justify-center gap-3">
+                    <div className="text-[10px] font-mono font-bold text-slate-400 self-end uppercase tracking-wider">Ataques & Combates</div>
+                    
+                    <div className="grid grid-cols-2 gap-2 w-full max-w-[240px]">
+                      {/* Ataque Rápido J */}
+                      <button 
+                        onMouseDown={() => handleVirtualButton("fast")}
+                        onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("fast"); }}
+                        className="h-14 bg-red-950/50 active:bg-red-600 border-2 border-red-500/30 text-red-300 active:text-white rounded-2xl flex flex-col items-center justify-center font-mono font-black text-xs shadow-lg active:scale-90 transition-all cursor-pointer"
+                        title="Golpe rápido elástico (J)"
+                      >
+                        <span className="text-[13px]">GOLPE</span>
+                        <span className="text-[8px] font-normal text-red-400/80 font-sans">J</span>
+                      </button>
+
+                      {/* Patada elástica K */}
+                      <button 
+                        onMouseDown={() => handleVirtualButton("kick")}
+                        onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("kick"); }}
+                        className="h-14 bg-orange-950/50 active:bg-orange-600 border-2 border-orange-500/30 text-orange-300 active:text-white rounded-2xl flex flex-col items-center justify-center font-mono font-black text-xs shadow-lg active:scale-90 transition-all cursor-pointer"
+                        title="Pisotón de goma (K)"
+                      >
+                        <span className="text-[13px]">PATADA</span>
+                        <span className="text-[8px] font-normal text-orange-400/80 font-sans">K</span>
+                      </button>
+
+                      {/* Usar Arma H - Resaltado si tiene arma equipada */}
+                      <button 
+                        onMouseDown={() => handleVirtualButton("weapon")}
+                        onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("weapon"); }}
+                        className={`h-14 rounded-2xl flex flex-col items-center justify-center font-mono font-black text-xs shadow-lg active:scale-90 transition-all border-2 cursor-pointer ${
+                          hasEquippedWeaponState
+                            ? "bg-yellow-950/70 active:bg-yellow-500 border-yellow-500 text-yellow-300 active:text-black animate-pulse"
+                            : "bg-black/30 border-white/5 text-white/10 pointer-events-none"
+                        }`}
+                        title="Usar ataque especial del arma equipada (H)"
+                      >
+                        <span className="text-[13px]">ARMA</span>
+                        <span className="text-[8px] font-normal text-amber-300/80 font-sans">H</span>
+                      </button>
+
+                      {/* Especial L */}
+                      <button 
+                        onMouseDown={() => handleVirtualButton("special")}
+                        onTouchStart={(e) => { e.preventDefault(); handleVirtualButton("special"); }}
+                        className={`h-14 rounded-2xl flex flex-col items-center justify-center font-mono font-black text-xs shadow-lg active:scale-90 transition-all border-2 cursor-pointer ${
+                          playerEnergy >= 35 
+                            ? "bg-purple-900/80 active:bg-purple-600 border-purple-400 text-purple-200 active:text-white animate-pulse" 
+                            : "bg-black/30 border-white/5 text-white/10"
+                        }`}
+                        title="Gran ataque especial de rayo (L) - ¡Requiere 35% de energía!"
+                      >
+                        <span className="text-[13px]">ESPECIAL</span>
+                        <span className="text-[8px] font-normal text-purple-300 font-sans">L (35%)</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* PANEL DE CONSEJOS EN COMBATE */}
             <div className="bg-[#100720]/70 border border-[#2e1d4d] rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-4">
               <div className="flex items-center gap-2">
                 <Info className="w-5 h-5 text-[#ffe680] shrink-0" />
                 <span>
-                  <strong>¡Consejo táctico!</strong> Mantén presionado <strong>BLOQUEO (Espacio)</strong> para mitigar un 85% del daño recibido y además recargar tu energía especial. ¡Usa tu ataque especial <strong>L (Rayo)</strong> cuando brille tu indicador!
+                  <strong>¡Consejo táctico!</strong> Mantén presionado <strong>DEF (Bloqueo)</strong> para mitigar un 85% del daño recibido y además recargar tu energía especial. ¡Usa tu ataque especial <strong>ESPECIAL (Rayo)</strong> cuando brille tu indicador!
                 </span>
               </div>
-              <button 
-                onClick={() => setCurrentScreen("start")}
-                className="px-4 py-1.5 rounded-lg border border-white/10 text-white/60 text-xs font-bold hover:bg-white/5 active:scale-95 transition-all duration-200 shrink-0 uppercase tracking-widest"
-              >
-                Volver al Menú
-              </button>
+              
+              <div className="flex items-center gap-2.5 shrink-0 w-full sm:w-auto justify-between sm:justify-end">
+                {/* Botón de alternancia de controles táctiles rápidos */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowMobileControls(prev => {
+                      const next = !prev;
+                      localStorage.setItem("onepiece_show_mobile_controls", String(next));
+                      return next;
+                    });
+                    sounds.playRubber();
+                  }}
+                  className={`px-3 py-1.5 rounded-lg border text-[11px] font-mono font-bold tracking-wide transition-all duration-300 cursor-pointer ${
+                    showMobileControls 
+                      ? "bg-[#ffe680]/20 border-[#ffe680]/50 text-[#ffe680] shadow-[0_0_8px_rgba(255,230,128,0.2)]" 
+                      : "bg-white/5 border-white/10 text-white/60 hover:bg-white/10 hover:text-white"
+                  }`}
+                  title="Activar/desactivar el mando virtual táctil para móviles e iframes"
+                >
+                  {showMobileControls ? "📱 Mandos: Sí" : "📱 Mandos: No"}
+                </button>
+
+                <button 
+                  type="button"
+                  onClick={() => setCurrentScreen("start")}
+                  className="px-4 py-1.5 rounded-lg border border-white/10 text-white/60 text-[11px] font-bold hover:bg-white/5 active:scale-95 transition-all duration-200 shrink-0 uppercase tracking-wider"
+                >
+                  Volver al Menú
+                </button>
+              </div>
             </div>
 
           </div>
