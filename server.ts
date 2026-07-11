@@ -23,7 +23,9 @@ interface Room {
 async function startServer() {
   const app = express();
   const server = http.createServer(app);
-  const PORT = 3000;
+  // Honor an explicit PORT/DEV_PORT when provided (e.g. production deployments),
+  // otherwise default to 8080, which the v0 preview environment expects.
+  const PORT = Number(process.env.PORT || process.env.DEV_PORT) || 8080;
 
   // --- LÓGICA DE MULTIJUGADOR ONLINE (SOCIOS/SALAS) ---
   const rooms = new Map<string, Room>();
