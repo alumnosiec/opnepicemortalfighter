@@ -35,7 +35,17 @@ export type FighterId =
   | "ASTA"
   | "KORO"
   | "ACE"
-  | "SHANKS";
+  | "SHANKS"
+  | "VADER"
+  | "SCORPION"
+  | "SUBZERO"
+  | "REPTILE"
+  | "CYRAX"
+  | "FLOYD"
+  | "HINATA"
+  | "SHENRON"
+  | "SPIDERMAN"
+  | "JONESY";
 
 export interface Particle {
   id: number;
@@ -246,12 +256,12 @@ export interface StoryStage {
 export const STORY_STAGES: StoryStage[] = [
   {
     id: 1,
-    name: "Ciudad de Orange Parodia",
-    sagaName: "Saga de East Blue Parodia",
-    description: "Derrota al astuto Capitán Bugi el Payaso Separable que aterroriza la ciudad y consigue la lealtad de Namis Ladronzuela en tu tripulación.",
+    name: "Ciudad de Orange",
+    sagaName: "Saga del East Blue",
+    description: "Derrota al astuto Capitán Bugi el Payaso que aterroriza la ciudad y consigue la lealtad de la navegante Namy en tu tripulación.",
     opponentId: "BUGGY",
-    opponentName: "Bugi el Payaso Separable",
-    rewardText: "Desbloquea a Namis Ladronzuela (Maga del Clima) y al personaje Bugi el Payaso Separable.",
+    opponentName: "Bugi el Payaso",
+    rewardText: "Desbloquea a Namy (La Ladrona del Clima) y al personaje jugable Bugi el Payaso.",
     unlocks: ["BUGGY", "NAMI"],
     mapVisualId: "orange_town",
     bgGradient: {
@@ -264,12 +274,12 @@ export const STORY_STAGES: StoryStage[] = [
   },
   {
     id: 2,
-    name: "Restaurante Flotante Baratie Parodia",
-    sagaName: "Saga de East Blue II Parodia",
-    description: "Ayuda a defender el Baratie de las fuerzas enemigas y convence al gran cocinero guerrero Sanjito Patadas de unirse a ti.",
+    name: "Restaurante Flotante Baratie",
+    sagaName: "Saga del East Blue II",
+    description: "Ayuda a defender el Baratie de las fuerzas enemigas y convence al gran cocinero guerrero Sanyi de unirse a ti.",
     opponentId: "SANJI",
-    opponentName: "Sanjito Patadas",
-    rewardText: "Desbloquea a Sanjito Patadas (Pierna de Fuego) y al tirador Usoppo el Narigón.",
+    opponentName: "Sanyi Pierna Negra",
+    rewardText: "Desbloquea a Sanyi Pierna Negra y al tirador Usopp Parodia.",
     unlocks: ["SANJI", "USOPP"],
     mapVisualId: "baratie",
     bgGradient: {
@@ -282,12 +292,12 @@ export const STORY_STAGES: StoryStage[] = [
   },
   {
     id: 3,
-    name: "Castillo en Drum Island Parodia",
-    sagaName: "Saga de Drum Parodia",
-    description: "Enfréntate al tierno y feroz doctor reno Chopito en Drum Island para demostrar tu orgullo con su técnica de bola rebotadora.",
+    name: "Castillo en Drum Island",
+    sagaName: "Saga de Drum Island",
+    description: "Enfréntate al tierno y feroz doctor reno Choper en Drum Island para demostrar tu orgullo con sus transformaciones.",
     opponentId: "CHOPPER",
-    opponentName: "Chopito el Reno",
-    rewardText: "Desbloquea al doctor Chopito (Monster Point y Kung-Fu Point).",
+    opponentName: "Choper Reno",
+    rewardText: "Desbloquea al doctor Choper (Monster Point y Kung-Fu Point).",
     unlocks: ["CHOPPER"],
     mapVisualId: "drum_island",
     bgGradient: {
@@ -300,12 +310,12 @@ export const STORY_STAGES: StoryStage[] = [
   },
   {
     id: 4,
-    name: "Desierto de Alabasta Parodia",
-    sagaName: "Saga de Alabasta Parodia",
-    description: "Combate contra la misteriosa arqueóloga Robina Brazos antes de ganarte su confianza tras la caída de Baroque Works.",
+    name: "Desierto de Alabasta",
+    sagaName: "Saga de Alabasta",
+    description: "Combate contra la misteriosa arqueóloga Nico Robina antes de ganarte su confianza tras la caída de Baroque Works.",
     opponentId: "ROBIN",
-    opponentName: "Robina Brazos",
-    rewardText: "Desbloquea a Robina Brazos (Manos Cruzadas).",
+    opponentName: "Nico Robina",
+    rewardText: "Desbloquea a Nico Robina (Mil Brazos).",
     unlocks: ["ROBIN"],
     mapVisualId: "alabasta",
     bgGradient: {
@@ -318,12 +328,12 @@ export const STORY_STAGES: StoryStage[] = [
   },
   {
     id: 5,
-    name: "Muelle de Galley-La Parodia (Water 7)",
-    sagaName: "Saga de Enies Lobby Parodia",
-    description: "Combate contra el ruidoso Frankito de Metal en las calles de la hermosa isla de los canales.",
+    name: "Muelle de Galley-La (Water 7)",
+    sagaName: "Saga de Enies Lobby",
+    description: "Combate contra el ruidoso Franki Cyborg en las calles de la hermosa isla de los canales.",
     opponentId: "FRANKY",
-    opponentName: "Frankito de Metal",
-    rewardText: "Desbloquea al constructor Frankito de Metal (Golpe Duro de Cola).",
+    opponentName: "Franki Cyborg",
+    rewardText: "Desbloquea al carpintero Franki (Cyborg de Hierro).",
     unlocks: ["FRANKY"],
     mapVisualId: "water_7",
     bgGradient: {
@@ -336,12 +346,12 @@ export const STORY_STAGES: StoryStage[] = [
   },
   {
     id: 6,
-    name: "Mástil de Thriller Bark Parodia",
-    sagaName: "Saga de Thriller Bark Parodia",
-    description: "Pelea contra el esqueleto caballero Brook Esqueleto para liberarlo de las sombras flotantes de este barco gótico.",
+    name: "Mástil de Thriller Bark",
+    sagaName: "Saga de Thriller Bark",
+    description: "Pelea contra el esqueleto caballero Bruk Calavera para liberar su sombra de las garras de este barco gótico.",
     opponentId: "BROOK",
-    opponentName: "Brook Esqueleto",
-    rewardText: "Desbloquea al músico esgrimista Brook Esqueleto.",
+    opponentName: "Bruk Calavera",
+    rewardText: "Desbloquea al músico esgrimista Bruk Calavera.",
     unlocks: ["BROOK"],
     mapVisualId: "thriller_bark",
     bgGradient: {
@@ -354,12 +364,12 @@ export const STORY_STAGES: StoryStage[] = [
   },
   {
     id: 7,
-    name: "Plaza Gyoncorde Parodia (Isla Gyojin)",
-    sagaName: "Saga de Isla Gyojin Parodia",
-    description: "Combate amistosamente pero al límite de fuerza contra el timonel del mar Pez-Jinbe el caballero de la tripulación.",
+    name: "Plaza Gyoncorde (Isla Gyojin)",
+    sagaName: "Saga de Isla Gyojin",
+    description: "Combate amistosamente pero al límite de fuerza contra el timonel del mar Jimbe Pez, maestro del Karate Gyojin.",
     opponentId: "JINBE",
-    opponentName: "Pez-Jinbe",
-    rewardText: "Desbloquea al maestro Pez-Jinbe.",
+    opponentName: "Jimbe Pez",
+    rewardText: "Desbloquea al legendario guerrero Jimbe Pez.",
     unlocks: ["JINBE"],
     mapVisualId: "fishman_island",
     bgGradient: {
@@ -372,12 +382,12 @@ export const STORY_STAGES: StoryStage[] = [
   },
   {
     id: 8,
-    name: "Coliseo de Dressrosa Parodia",
-    sagaName: "Saga de Dressrosa Parodia",
-    description: "Desafía tus propios límites emulando el clímax contra el rival de Dressrosa activando el temible Lufy G4 para liberarlo.",
+    name: "Coliseo de Dressrosa",
+    sagaName: "Saga de Dressrosa",
+    description: "Desafía tus propios límites emulando el clímax contra los rivales de Dressrosa desatando el poder del Luffo Modo 4.",
     opponentId: "G4",
-    opponentName: "Lufy G4",
-    rewardText: "Desbloquea la transformación definitiva de Lufy G4.",
+    opponentName: "Luffo Modo 4",
+    rewardText: "Desbloquea la transformación definitiva de Luffo Modo 4.",
     unlocks: ["G4"],
     mapVisualId: "dressrosa",
     bgGradient: {
@@ -390,12 +400,12 @@ export const STORY_STAGES: StoryStage[] = [
   },
   {
     id: 9,
-    name: "Techo de Onigashima Parodia",
-    sagaName: "Saga del País de Wano Parodia",
-    description: "Alcanza la liberación del Dios del Sol. Vence al espíritu guerrero definitivo de Lufy G5.",
+    name: "Techo de Onigashima",
+    sagaName: "Saga del País de Wano",
+    description: "Alcanza la liberación máxima del Dios del Sol de la Risa. Vence al espíritu guerrero definitivo de Luffo Modo 5.",
     opponentId: "G5",
-    opponentName: "Lufy G5",
-    rewardText: "Desbloquea al absoluto Lufy G5 reilón.",
+    opponentName: "Luffo Modo 5",
+    rewardText: "Desbloquea al absoluto Luffo Modo 5.",
     unlocks: ["G5"],
     mapVisualId: "onigashima",
     bgGradient: {

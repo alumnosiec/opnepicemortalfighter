@@ -69,27 +69,27 @@ export class Fighter {
     this.y = groundY;
     this.tick = Math.floor(Math.random() * 100); // Desfase inicial para auras
     
-    // Configuración base por personaje (Parodias sin Copyright)
+    // Configuración base por personaje
     if (id === "G5") {
-      this.name = "Lufy G5";
+      this.name = "Luffi Gear 5";
       this.baseHeight = 140;
       this.width = 90;
       this.speed = 6.2;
       this.jumpForce = -18;
     } else if (id === "G4") {
-      this.name = "Lufy G4";
+      this.name = "Luffi Gear 4";
       this.baseHeight = 140;
       this.width = 95;
       this.speed = 4.8;
       this.jumpForce = -16.5;
     } else if (id === "ZORO") {
-      this.name = "Soro";
+      this.name = "Zori";
       this.baseHeight = 135;
       this.width = 85;
       this.speed = 5.2;
       this.jumpForce = -16.5;
     } else if (id === "BUGGY") {
-      this.name = "Bugi";
+      this.name = "Bugy";
       this.baseHeight = 140;
       this.width = 85;
       this.speed = 5.5;
@@ -101,13 +101,13 @@ export class Fighter {
       this.speed = 6.4;
       this.jumpForce = -19;
     } else if (id === "SANJI") {
-      this.name = "Sanyi";
+      this.name = "Sangi";
       this.baseHeight = 138;
       this.width = 83;
       this.speed = 6.0;
       this.jumpForce = -18.5;
     } else if (id === "LUFFY") {
-      this.name = "Lufy";
+      this.name = "Luffi";
       this.baseHeight = 135;
       this.width = 85;
       this.speed = 5.8;
@@ -125,7 +125,7 @@ export class Fighter {
       this.speed = 5.5;
       this.jumpForce = -17;
     } else if (id === "ROBIN") {
-      this.name = "Nico Rovin";
+      this.name = "Nico Robim";
       this.baseHeight = 138;
       this.width = 82;
       this.speed = 4.8;
@@ -137,7 +137,7 @@ export class Fighter {
       this.speed = 4.2;
       this.jumpForce = -14;
     } else if (id === "BROOK") {
-      this.name = "Bruk";
+      this.name = "Brok";
       this.baseHeight = 145;
       this.width = 80;
       this.speed = 6.5;
@@ -155,41 +155,101 @@ export class Fighter {
       this.speed = 4.8;
       this.jumpForce = -15.5;
     } else if (id === "DEKU") {
-      this.name = "Decu";
+      this.name = "Deki";
       this.baseHeight = 135;
       this.width = 85;
       this.speed = 6.0;
       this.jumpForce = -18.0;
     } else if (id === "GOKU") {
-      this.name = "Gocu";
+      this.name = "Goki";
       this.baseHeight = 140;
       this.width = 90;
       this.speed = 6.4;
       this.jumpForce = -19.0;
     } else if (id === "ASTA") {
-      this.name = "Astar";
+      this.name = "Astu";
       this.baseHeight = 132;
       this.width = 85;
       this.speed = 5.6;
       this.jumpForce = -17.5;
     } else if (id === "KORO") {
-      this.name = "Koro-sesei";
+      this.name = "Koro-sensai";
       this.baseHeight = 135;
       this.width = 85;
       this.speed = 7.0;
       this.jumpForce = -20.0;
     } else if (id === "ACE") {
-      this.name = "Eiz";
+      this.name = "Aci";
       this.baseHeight = 138;
       this.width = 88;
       this.speed = 5.8;
       this.jumpForce = -17.5;
     } else if (id === "SHANKS") {
-      this.name = "Sanks";
+      this.name = "Shanki";
       this.baseHeight = 142;
       this.width = 92;
       this.speed = 6.2;
       this.jumpForce = -18.0;
+    } else if (id === "VADER") {
+      this.name = "Darth Vadr";
+      this.baseHeight = 148;
+      this.width = 95;
+      this.speed = 5.2;
+      this.jumpForce = -16.5;
+    } else if (id === "SCORPION") {
+      this.name = "Skorpion";
+      this.baseHeight = 140;
+      this.width = 90;
+      this.speed = 6.0;
+      this.jumpForce = -18.0;
+    } else if (id === "SUBZERO") {
+      this.name = "Sub-Zero";
+      this.baseHeight = 140;
+      this.width = 90;
+      this.speed = 5.8;
+      this.jumpForce = -17.5;
+    } else if (id === "REPTILE") {
+      this.name = "Lagarto";
+      this.baseHeight = 140;
+      this.width = 90;
+      this.speed = 6.3;
+      this.jumpForce = -18.5;
+    } else if (id === "CYRAX") {
+      this.name = "Cíborg";
+      this.baseHeight = 142;
+      this.width = 92;
+      this.speed = 5.7;
+      this.jumpForce = -17.0;
+    } else if (id === "FLOYD") {
+      this.name = "Floid";
+      this.baseHeight = 140;
+      this.width = 90;
+      this.speed = 6.2;
+      this.jumpForce = -18.2;
+    } else if (id === "HINATA") {
+      this.name = "Hinati";
+      this.baseHeight = 128;
+      this.width = 78;
+      this.speed = 6.8;
+      this.jumpForce = -21.0;
+    } else if (id === "SHENRON") {
+      this.name = "Shenlon";
+      this.baseHeight = 155;
+      this.width = 100;
+      this.speed = 5.5;
+      this.jumpForce = -18.0;
+    } else if (id === "SPIDERMAN") {
+      this.name = "Spiderman";
+      this.baseHeight = 132;
+      this.width = 78;
+      this.speed = 7.0;
+      this.jumpForce = -21.5;
+    } else if (id === "JONESY") {
+      this.name = "Jonesy";
+      this.baseHeight = 135;
+      this.width = 76;
+      this.speed = 6.4;
+      this.jumpForce = -20.0;
     }
     
     this.facing = startX < 500 ? "right" : "left";
@@ -709,13 +769,13 @@ export class Fighter {
       }
     } else if (this.id === "ACE") {
       if (this.state === FighterState.HITTING_FAST) {
-        // Puñetazo ardiente de Eiz
+        // Puñetazo ardiente de Ace
         data = { offsetX: 35, offsetY: -90, width: 160, height: 50, damage: 7, hitstun: 15, knockback: 6 };
       } else if (this.state === FighterState.HITTING_KICK) {
         // Patada ígnea giratoria
         data = { offsetX: 40, offsetY: -85, width: 170, height: 60, damage: 11, hitstun: 18, knockback: 10 };
       } else if (this.state === FighterState.HITTING_SPECIAL) {
-        // ¡Puño de Carbón Ardiente! (Hiken parodia)
+        // ¡Puño de Fuego! (Hiken)
         data = { offsetX: 45, offsetY: -110, width: 380, height: 100, damage: 26, hitstun: 28, knockback: 20 };
       }
     } else if (this.id === "SHANKS") {
@@ -726,8 +786,118 @@ export class Fighter {
         // Tajo de energía Haki carmesí
         data = { offsetX: 40, offsetY: -90, width: 200, height: 70, damage: 13, hitstun: 20, knockback: 12 };
       } else if (this.state === FighterState.HITTING_SPECIAL) {
-        // Partida Divina (Kamusari parodia con ondas rojas)
+        // Partida Divina (Kamusari con ondas de Haki rojas)
         data = { offsetX: 45, offsetY: -115, width: 400, height: 110, damage: 28, hitstun: 32, knockback: 22 };
+      }
+    } else if (this.id === "VADER") {
+      if (this.state === FighterState.HITTING_FAST) {
+        // Ataque de Sable de Luz Rojo
+        data = { offsetX: 40, offsetY: -100, width: 195, height: 70, damage: 8, hitstun: 17, knockback: 8 };
+      } else if (this.state === FighterState.HITTING_KICK) {
+        // Fuerza Oscura: Empujón / Ahorcamiento Telequinético
+        data = { offsetX: 40, offsetY: -110, width: 230, height: 75, damage: 13, hitstun: 24, knockback: 15 };
+      } else if (this.state === FighterState.HITTING_SPECIAL) {
+        // Fuerza Devastadora: Aplastamiento Imperial (Force Crush)
+        data = { offsetX: 45, offsetY: -125, width: 380, height: 115, damage: 30, hitstun: 35, knockback: 26 };
+      }
+    } else if (this.id === "SCORPION") {
+      if (this.state === FighterState.HITTING_FAST) {
+        // Arpón Shirai Ryu ("¡Get Over Here!")
+        data = { offsetX: 45, offsetY: -95, width: 220, height: 55, damage: 8, hitstun: 24, knockback: 4 };
+      } else if (this.state === FighterState.HITTING_KICK) {
+        // Patada Flamígera Giratoria
+        data = { offsetX: 40, offsetY: -85, width: 180, height: 60, damage: 11, hitstun: 18, knockback: 11 };
+      } else if (this.state === FighterState.HITTING_SPECIAL) {
+        // Aliento del Infierno / Invocación de Llamas Siniestras
+        data = { offsetX: 50, offsetY: -120, width: 340, height: 110, damage: 28, hitstun: 32, knockback: 22 };
+      }
+    } else if (this.id === "SUBZERO") {
+      if (this.state === FighterState.HITTING_FAST) {
+        // Ráfaga de Hielo Criogénica (Altamente inmovilizadora)
+        data = { offsetX: 45, offsetY: -95, width: 210, height: 55, damage: 6, hitstun: 28, knockback: 3 };
+      } else if (this.state === FighterState.HITTING_KICK) {
+        // Patada Deslizante de Hielo
+        data = { offsetX: 40, offsetY: -60, width: 190, height: 60, damage: 11, hitstun: 16, knockback: 13 };
+      } else if (this.state === FighterState.HITTING_SPECIAL) {
+        // Rompehielos Imperial / Ráfaga Criomántica Gigante
+        data = { offsetX: 50, offsetY: -115, width: 350, height: 110, damage: 27, hitstun: 34, knockback: 21 };
+      }
+    } else if (this.id === "REPTILE") {
+      if (this.state === FighterState.HITTING_FAST) {
+        // Escupitajo de Ácido Sauriano
+        data = { offsetX: 40, offsetY: -100, width: 190, height: 50, damage: 7, hitstun: 16, knockback: 6 };
+      } else if (this.state === FighterState.HITTING_KICK) {
+        // Embestida de Codo y Patada Giratoria
+        data = { offsetX: 40, offsetY: -85, width: 180, height: 60, damage: 11, hitstun: 18, knockback: 10 };
+      } else if (this.state === FighterState.HITTING_SPECIAL) {
+        // Orbe de Fuerza Ácida Devastadora
+        data = { offsetX: 45, offsetY: -110, width: 320, height: 100, damage: 26, hitstun: 30, knockback: 20 };
+      }
+    } else if (this.id === "CYRAX") {
+      if (this.state === FighterState.HITTING_FAST) {
+        // Red de Plasma Inmovilizadora LK-4D4
+        data = { offsetX: 45, offsetY: -90, width: 200, height: 60, damage: 6, hitstun: 25, knockback: 4 };
+      } else if (this.state === FighterState.HITTING_KICK) {
+        // Patada Helicóptero de Cuchillas de Acero
+        data = { offsetX: 40, offsetY: -85, width: 190, height: 70, damage: 12, hitstun: 19, knockback: 12 };
+      } else if (this.state === FighterState.HITTING_SPECIAL) {
+        // Invocación de Bomba Auto-Guiada de Energía
+        data = { offsetX: 50, offsetY: -110, width: 340, height: 105, damage: 29, hitstun: 33, knockback: 24 };
+      }
+    } else if (this.id === "FLOYD") {
+      if (this.state === FighterState.HITTING_FAST) {
+        // Daga de Plasma Rosa Neón y Corte de Luz Sónica
+        data = { offsetX: 45, offsetY: -95, width: 215, height: 55, damage: 7, hitstun: 22, knockback: 4 };
+      } else if (this.state === FighterState.HITTING_KICK) {
+        // Patada Prismática Rosa Giratoria
+        data = { offsetX: 40, offsetY: -85, width: 185, height: 60, damage: 11, hitstun: 18, knockback: 11 };
+      } else if (this.state === FighterState.HITTING_SPECIAL) {
+        // Rayo de Prisma Rosa Sónico / Tormenta de Plasma Floyd
+        data = { offsetX: 50, offsetY: -120, width: 360, height: 110, damage: 29, hitstun: 33, knockback: 23 };
+      }
+    } else if (this.id === "HINATA") {
+      if (this.state === FighterState.HITTING_FAST) {
+        // Recepción y Toque Rápido Karasno
+        data = { offsetX: 40, offsetY: -90, width: 210, height: 60, damage: 8, hitstun: 20, knockback: 5 };
+      } else if (this.state === FighterState.HITTING_KICK) {
+        // Saque Saltado Volador de Vóley
+        data = { offsetX: 45, offsetY: -85, width: 220, height: 70, damage: 13, hitstun: 22, knockback: 14 };
+      } else if (this.state === FighterState.HITTING_SPECIAL) {
+        // Remate Volador Sónico del Cuervo Naranja
+        data = { offsetX: 55, offsetY: -130, width: 370, height: 120, damage: 32, hitstun: 35, knockback: 26 };
+      }
+    } else if (this.id === "SHENRON") {
+      if (this.state === FighterState.HITTING_FAST) {
+        // Garra Afilada del Dragón Sagrado
+        data = { offsetX: 45, offsetY: -95, width: 225, height: 70, damage: 9, hitstun: 22, knockback: 6 };
+      } else if (this.state === FighterState.HITTING_KICK) {
+        // Coletazo de Jade de la Serpiente Mística
+        data = { offsetX: 50, offsetY: -90, width: 240, height: 80, damage: 14, hitstun: 25, knockback: 16 };
+      } else if (this.state === FighterState.HITTING_SPECIAL) {
+        // Ráfaga Divina de las Siete Esferas del Deseo
+        data = { offsetX: 60, offsetY: -140, width: 400, height: 130, damage: 35, hitstun: 38, knockback: 28 };
+      }
+    } else if (this.id === "SPIDERMAN") {
+      if (this.state === FighterState.HITTING_FAST) {
+        // Puñetazo y Disparo de Telaraña Rápido
+        data = { offsetX: 40, offsetY: -90, width: 220, height: 60, damage: 8, hitstun: 20, knockback: 6 };
+      } else if (this.state === FighterState.HITTING_KICK) {
+        // Patada Arácnida Giratoria
+        data = { offsetX: 45, offsetY: -85, width: 230, height: 75, damage: 13, hitstun: 24, knockback: 15 };
+      } else if (this.state === FighterState.HITTING_SPECIAL) {
+        // Gran Ráfaga de Redes y Lanzamiento Telaraña Sónica
+        data = { offsetX: 55, offsetY: -130, width: 380, height: 120, damage: 33, hitstun: 36, knockback: 27 };
+      }
+    } else if (this.id === "JONESY") {
+      if (this.state === FighterState.HITTING_FAST) {
+        // Golpe Táctico con el Pico Clásico de Fortnite
+        data = { offsetX: 42, offsetY: -95, width: 210, height: 65, damage: 9, hitstun: 21, knockback: 7 };
+      } else if (this.state === FighterState.HITTING_KICK) {
+        // Disparo de Escopeta Corredera (Pump) & Patada Táctica
+        data = { offsetX: 48, offsetY: -90, width: 250, height: 80, damage: 15, hitstun: 26, knockback: 17 };
+      } else if (this.state === FighterState.HITTING_SPECIAL) {
+        // Ráfaga de Fusil de Asalto, Construcción de Rampa & Bomba Boogie
+        data = { offsetX: 55, offsetY: -135, width: 390, height: 125, damage: 34, hitstun: 37, knockback: 28 };
       }
     }
 
@@ -813,6 +983,66 @@ export class Fighter {
     
     // 1. Buggy el Payaso (Bara Bara ho - 22% de evadir separando su cuerpo)
     if (this.id === "BUGGY" && Math.random() < 0.22) {
+      onBlockSound();
+      return { damageDealt: 0, blocked: true };
+    }
+
+    // Darth Vader (Fuerza de la Oscuridad - 15% de desviar el golpe telequinéticamente con la Fuerza)
+    if (this.id === "VADER" && Math.random() < 0.15) {
+      onBlockSound();
+      return { damageDealt: 0, blocked: true };
+    }
+
+    // Scorpion (Evasión de Fuego - 14% de esquivar convirtiéndose en cenizas ardientes)
+    if (this.id === "SCORPION" && Math.random() < 0.14) {
+      onBlockSound();
+      return { damageDealt: 0, blocked: true };
+    }
+
+    // Sub-Zero (Evasión de Clon de Hielo - 14% de esquivar dejando una estatua de hielo)
+    if (this.id === "SUBZERO" && Math.random() < 0.14) {
+      onBlockSound();
+      return { damageDealt: 0, blocked: true };
+    }
+
+    // Reptile (Evasión por Invisibilidad Camaleónica - 14% de esquivar desapareciendo temporalmente)
+    if (this.id === "REPTILE" && Math.random() < 0.14) {
+      onBlockSound();
+      return { damageDealt: 0, blocked: true };
+    }
+
+    // Cyrax (Evasión por Teletransportación LK-4D4 - 14% de esquivar desarmándose en piezas cibernéticas)
+    if (this.id === "CYRAX" && Math.random() < 0.14) {
+      onBlockSound();
+      return { damageDealt: 0, blocked: true };
+    }
+
+    // Floyd (Evasión Prismática Rosa - 14% de esquivar refractando destellos de luz rosa)
+    if (this.id === "FLOYD" && Math.random() < 0.14) {
+      onBlockSound();
+      return { damageDealt: 0, blocked: true };
+    }
+
+    // Shenlon (Escudo Sagrado de las Esferas - 15% de invulnerabilidad mística)
+    if (this.id === "SHENRON" && Math.random() < 0.15) {
+      onBlockSound();
+      return { damageDealt: 0, blocked: true };
+    }
+
+    // Spiderman (Sentido Arácnido - 18% de esquivar con pirueta telaraña instantánea)
+    if (this.id === "SPIDERMAN" && Math.random() < 0.18) {
+      onBlockSound();
+      return { damageDealt: 0, blocked: true };
+    }
+
+    // Jonesy (Construcción Instantánea de Pared de Madera / Poción de Escudo 100)
+    if (this.id === "JONESY" && Math.random() < 0.15) {
+      onBlockSound();
+      return { damageDealt: 0, blocked: true };
+    }
+
+    // Hinati (Evasión Voladora del Cuervo - 15% de esquivar dando un salto de vóley súper rápido)
+    if (this.id === "HINATA" && Math.random() < 0.15) {
       onBlockSound();
       return { damageDealt: 0, blocked: true };
     }
@@ -1071,6 +1301,26 @@ export class Fighter {
       } else if (this.state === FighterState.HITSTUN) {
         bodyYOffset = (this.tick % 4 > 2) ? 4 : -4;
       }
+    } else if (this.id === "VADER") {
+      if (this.state === FighterState.IDLE || this.state === FighterState.WALKING) {
+        const speedMultiplier = this.state === FighterState.WALKING ? 0.15 : 0.06;
+        bodyYOffset = Math.sin(this.tick * speedMultiplier) * 4;
+        waveScale = 1.0 + Math.cos(this.tick * speedMultiplier) * 0.02;
+      } else if (this.state === FighterState.CROUCHING) {
+        bodyYOffset = 24;
+      } else if (this.state === FighterState.HITSTUN) {
+        bodyYOffset = (this.tick % 4 > 2) ? 4 : -4;
+      }
+    } else if (this.id === "SCORPION" || this.id === "SUBZERO" || this.id === "REPTILE" || this.id === "CYRAX" || this.id === "FLOYD" || this.id === "HINATA" || this.id === "SHENRON" || this.id === "SPIDERMAN" || this.id === "JONESY") {
+      if (this.state === FighterState.IDLE || this.state === FighterState.WALKING) {
+        const speedMultiplier = this.state === FighterState.WALKING ? 0.22 : 0.08;
+        bodyYOffset = Math.sin(this.tick * speedMultiplier) * (this.id === "SHENRON" ? 9 : 5);
+        waveScale = 1.0 + Math.cos(this.tick * speedMultiplier) * 0.03;
+      } else if (this.state === FighterState.CROUCHING) {
+        bodyYOffset = 22;
+      } else if (this.state === FighterState.HITSTUN) {
+        bodyYOffset = (this.tick % 4 > 2) ? 4 : -4;
+      }
     }
 
     if (this.isFinishThemDizzy) {
@@ -1098,6 +1348,16 @@ export class Fighter {
     else if (this.id === "KORO") baseShadowWidth = 72;
     else if (this.id === "ACE") baseShadowWidth = 70;
     else if (this.id === "SHANKS") baseShadowWidth = 74;
+    else if (this.id === "VADER") baseShadowWidth = 78;
+    else if (this.id === "SCORPION") baseShadowWidth = 72;
+    else if (this.id === "SUBZERO") baseShadowWidth = 72;
+    else if (this.id === "REPTILE") baseShadowWidth = 70;
+    else if (this.id === "CYRAX") baseShadowWidth = 74;
+    else if (this.id === "FLOYD") baseShadowWidth = 72;
+    else if (this.id === "HINATA") baseShadowWidth = 62;
+    else if (this.id === "SHENRON") baseShadowWidth = 80;
+    else if (this.id === "SPIDERMAN") baseShadowWidth = 68;
+    else if (this.id === "JONESY") baseShadowWidth = 72;
 
     const shadowSize = Math.max(10, baseShadowWidth - Math.abs(this.y - 480) * 0.08);
     const shadowGrad = ctx.createRadialGradient(this.x, 480, 2, this.x, 480, shadowSize);
@@ -1249,6 +1509,26 @@ export class Fighter {
       this.drawAce(ctx, bodyYOffset, waveScale);
     } else if (this.id === "SHANKS") {
       this.drawShanks(ctx, bodyYOffset, waveScale);
+    } else if (this.id === "VADER") {
+      this.drawVader(ctx, bodyYOffset, waveScale);
+    } else if (this.id === "SCORPION") {
+      this.drawScorpion(ctx, bodyYOffset, waveScale);
+    } else if (this.id === "SUBZERO") {
+      this.drawSubZero(ctx, bodyYOffset, waveScale);
+    } else if (this.id === "REPTILE") {
+      this.drawReptile(ctx, bodyYOffset, waveScale);
+    } else if (this.id === "CYRAX") {
+      this.drawCyrax(ctx, bodyYOffset, waveScale);
+    } else if (this.id === "FLOYD") {
+      this.drawFloyd(ctx, bodyYOffset, waveScale);
+    } else if (this.id === "HINATA") {
+      this.drawHinata(ctx, bodyYOffset, waveScale);
+    } else if (this.id === "SHENRON") {
+      this.drawShenron(ctx, bodyYOffset, waveScale);
+    } else if (this.id === "SPIDERMAN") {
+      this.drawSpiderman(ctx, bodyYOffset, waveScale);
+    } else if (this.id === "JONESY") {
+      this.drawJonesy(ctx, bodyYOffset, waveScale);
     }
 
     ctx.restore();
@@ -1319,13 +1599,25 @@ export class Fighter {
       else if (isSanji) eyeX = -4;
       else if (isG4) eyeX = -6;
       else if (isSecuas) eyeX = 0;
+      else if (this.id === "VADER") eyeX = -5;
+      else if (this.id === "SCORPION") eyeX = -4;
+      else if (this.id === "SUBZERO") eyeX = -4;
+      else if (this.id === "REPTILE") eyeX = -3;
+      else if (this.id === "CYRAX") eyeX = -4;
+      else if (this.id === "FLOYD") eyeX = -4;
 
       const primaryEyeColor = isG5 ? "rgba(255, 242, 128, 0.95)" : 
                               isZoro ? "rgba(46, 204, 113, 0.95)" : 
                               isSanji ? "rgba(250, 130, 20, 0.95)" : 
                               isG4 ? "rgba(255, 20, 50, 0.95)" : 
                               isSecuas ? "rgba(239, 68, 68, 0.95)" : 
-                              isLuffy ? "rgba(245, 60, 60, 0.95)" : "rgba(255, 255, 255, 0.95)";
+                              isLuffy ? "rgba(245, 60, 60, 0.95)" : 
+                              this.id === "VADER" ? "rgba(255, 10, 10, 0.98)" : 
+                              this.id === "SCORPION" ? "rgba(251, 191, 36, 0.98)" : 
+                              this.id === "SUBZERO" ? "rgba(34, 211, 238, 0.98)" : 
+                              this.id === "REPTILE" ? "rgba(74, 222, 128, 0.98)" : 
+                              this.id === "CYRAX" ? "rgba(239, 68, 68, 0.98)" : 
+                              this.id === "FLOYD" ? "rgba(244, 114, 182, 0.98)" : "rgba(255, 255, 255, 0.95)";
                               
       ctx.shadowColor = primaryEyeColor;
       ctx.shadowBlur = 18 + Math.sin(this.tick * 0.25) * 6;
@@ -1386,6 +1678,12 @@ export class Fighter {
     if (this.id === "BROOK") return "rgba(168, 85, 247, 0.75)";
     if (this.id === "JINBE") return "rgba(59, 130, 246, 0.75)";
     if (this.id === "SECUAS") return "rgba(220, 38, 38, 0.65)";
+    if (this.id === "VADER") return "rgba(220, 38, 38, 0.85)";
+    if (this.id === "SCORPION") return "rgba(249, 115, 22, 0.85)";
+    if (this.id === "SUBZERO") return "rgba(6, 182, 212, 0.85)";
+    if (this.id === "REPTILE") return "rgba(34, 197, 94, 0.80)";
+    if (this.id === "CYRAX") return "rgba(234, 179, 8, 0.80)";
+    if (this.id === "FLOYD") return "rgba(236, 72, 153, 0.85)";
     return "rgba(255, 255, 255, 0.5)";
   }
 
@@ -1766,6 +2064,256 @@ export class Fighter {
         let ly = bodyYOffset - Math.random() * 110;
         ctx.arc(lx, ly, 5 + Math.random() * 8, 0, Math.PI * 2);
         ctx.stroke();
+      }
+    } else if (this.id === "VADER") {
+      // Darth Vader: Aura de Fuerza Oscura de color rojo intenso y filamentos negros siniestros
+      ctx.shadowColor = "rgba(239, 68, 68, 0.95)";
+      ctx.shadowBlur = 30 + pulse * 0.22;
+      ctx.fillStyle = "rgba(10, 0, 0, 0.12)";
+
+      ctx.beginPath();
+      ctx.arc(0, -70 + bodyYOffset, 68 + pulse * 0.14, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hilos de rayos de Fuerza Oscura negros/rojos
+      if (Math.random() > 0.35) {
+        ctx.strokeStyle = Math.random() > 0.4 ? "#000000" : "#ff1a40";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        let lx = (Math.random() - 0.5) * 65;
+        let ly = bodyYOffset - Math.random() * 125;
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(lx + (Math.random() - 0.5) * 20, ly - 15);
+        ctx.lineTo(lx + (Math.random() - 0.5) * 20, ly - 30);
+        ctx.stroke();
+      }
+    } else if (this.id === "SCORPION") {
+      // Scorpion: Aura de llamas infernales del Netherrealm
+      ctx.shadowColor = "rgba(249, 115, 22, 0.95)";
+      ctx.shadowBlur = 32 + pulse * 0.25;
+      ctx.fillStyle = "rgba(249, 115, 22, 0.10)";
+
+      ctx.beginPath();
+      ctx.arc(0, -65 + bodyYOffset, 62 + pulse * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Chispas ardientes elevándose
+      if (Math.random() > 0.3) {
+        ctx.fillStyle = Math.random() > 0.5 ? "#f97316" : "#facc15";
+        ctx.beginPath();
+        let lx = (Math.random() - 0.5) * 55;
+        let ly = bodyYOffset - Math.random() * 130;
+        ctx.arc(lx, ly, 3 + Math.random() * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (this.id === "SUBZERO") {
+      // Sub-Zero: Aura criomántica glacial, escarcha celeste/azul
+      ctx.shadowColor = "rgba(34, 211, 238, 0.95)";
+      ctx.shadowBlur = 28 + pulse * 0.22;
+      ctx.fillStyle = "rgba(34, 211, 238, 0.08)";
+
+      ctx.beginPath();
+      ctx.arc(0, -65 + bodyYOffset, 62 + pulse * 0.12, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Copos de nieve / cristales de hielo flotantes
+      if (Math.random() > 0.3) {
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "rgba(6, 182, 212, 0.8)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        let lx = (Math.random() - 0.5) * 60;
+        let ly = bodyYOffset - Math.random() * 125;
+        ctx.arc(lx, ly, 2.5 + Math.random() * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+    } else if (this.id === "REPTILE") {
+      // Reptile: Fumosidad ácida verde tóxica
+      ctx.shadowColor = "rgba(34, 197, 94, 0.90)";
+      ctx.shadowBlur = 26 + pulse * 0.18;
+      ctx.fillStyle = "rgba(34, 197, 94, 0.06)";
+
+      ctx.beginPath();
+      ctx.arc(0, -65 + bodyYOffset, 60 + pulse * 0.10, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Burbujas ácidas flotantes
+      if (Math.random() > 0.4) {
+        ctx.strokeStyle = "rgba(22, 163, 74, 0.85)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        let lx = (Math.random() - 0.5) * 55;
+        let ly = bodyYOffset - Math.random() * 115;
+        ctx.arc(lx, ly, 3 + Math.random() * 5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    } else if (this.id === "CYRAX") {
+      // Cyrax: Descargas de energía cibernética LK-4D4
+      ctx.shadowColor = "rgba(234, 179, 8, 0.90)";
+      ctx.shadowBlur = 28 + pulse * 0.20;
+      ctx.fillStyle = "rgba(234, 179, 8, 0.06)";
+
+      ctx.beginPath();
+      ctx.arc(0, -65 + bodyYOffset, 60 + pulse * 0.12, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Chispas de alta tecnología o píxeles cibernéticos
+      if (Math.random() > 0.35) {
+        ctx.fillStyle = Math.random() > 0.5 ? "#fbbf24" : "#ca8a04";
+        ctx.beginPath();
+        let lx = (Math.random() - 0.5) * 60;
+        let ly = bodyYOffset - Math.random() * 120;
+        ctx.fillRect(lx, ly, 4, 4);
+      }
+    } else if (this.id === "FLOYD") {
+      // Floyd: Aura brillante de plasma rosa y prisma neón
+      ctx.shadowColor = "rgba(236, 72, 153, 0.95)";
+      ctx.shadowBlur = 30 + pulse * 0.25;
+      ctx.fillStyle = "rgba(236, 72, 153, 0.08)";
+
+      ctx.beginPath();
+      ctx.arc(0, -65 + bodyYOffset, 62 + pulse * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Destellos prismáticos y cristales de energía rosa neón
+      if (Math.random() > 0.3) {
+        ctx.fillStyle = Math.random() > 0.5 ? "#f472b6" : "#f0abfc";
+        ctx.shadowColor = "#ec4899";
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        let lx = (Math.random() - 0.5) * 58;
+        let ly = bodyYOffset - Math.random() * 125;
+        const size = 3 + Math.random() * 4;
+        // Forma de diamante/cristal prismático
+        ctx.moveTo(lx, ly - size);
+        ctx.lineTo(lx + size, ly);
+        ctx.lineTo(lx, ly + size);
+        ctx.lineTo(lx - size, ly);
+        ctx.closePath();
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    } else if (this.id === "HINATA") {
+      // Hinati: Aura volcánica del Cuervo Karasno (Naranja brillante + Plumas de Cuervo)
+      ctx.shadowColor = "rgba(249, 115, 22, 0.90)";
+      ctx.shadowBlur = 28 + pulse * 0.20;
+      ctx.fillStyle = "rgba(249, 115, 22, 0.08)";
+
+      ctx.beginPath();
+      ctx.arc(0, -65 + bodyYOffset, 58 + pulse * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Plumas de cuervo negras/naranjas flotantes
+      if (Math.random() > 0.35) {
+        ctx.fillStyle = Math.random() > 0.5 ? "#ea580c" : "#18181b";
+        ctx.beginPath();
+        let lx = (Math.random() - 0.5) * 55;
+        let ly = bodyYOffset - Math.random() * 120;
+        // Dibujar silueta de pluma pequeña
+        ctx.ellipse(lx, ly, 2, 5, Math.random() * Math.PI, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (this.id === "SHENRON") {
+      // Shenlon: Aura Esmeralda del Dragón Divino y Esferas Místicas en Órbita
+      ctx.shadowColor = "rgba(16, 185, 129, 0.95)";
+      ctx.shadowBlur = 32 + pulse * 0.25;
+      ctx.fillStyle = "rgba(16, 185, 129, 0.12)";
+
+      ctx.beginPath();
+      ctx.arc(0, -75 + bodyYOffset, 68 + pulse * 0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Las 7 Esferas del Dragón orbitando mágica y dinámicamente
+      const time = this.tick * 0.04;
+      const orbitRadiusX = 55;
+      const orbitRadiusY = 32;
+
+      for (let i = 0; i < 7; i++) {
+        const angle = time + (i * Math.PI * 2) / 7;
+        const dbX = Math.cos(angle) * orbitRadiusX;
+        const dbY = -75 + bodyYOffset + Math.sin(angle) * orbitRadiusY;
+
+        ctx.save();
+        ctx.shadowColor = "#f59e0b";
+        ctx.shadowBlur = 12;
+        // Esfera ámbar/dorada translúcida
+        const grad = ctx.createRadialGradient(dbX - 2, dbY - 2, 1, dbX, dbY, 7);
+        grad.addColorStop(0, "#fef08a");
+        grad.addColorStop(0.6, "#f59e0b");
+        grad.addColorStop(1, "#d97706");
+        ctx.fillStyle = grad;
+
+        ctx.beginPath();
+        ctx.arc(dbX, dbY, 7, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Estrellas rojas dentro de la esfera
+        ctx.fillStyle = "#dc2626";
+        const starsCount = i + 1;
+        for (let s = 0; s < starsCount; s++) {
+          const sAngle = (s * Math.PI * 2) / starsCount;
+          const sRad = starsCount > 1 ? 2.5 : 0;
+          const sx = dbX + Math.cos(sAngle) * sRad;
+          const sy = dbY + Math.sin(sAngle) * sRad;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 1.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+    } else if (this.id === "SPIDERMAN") {
+      // Spiderman: Sentido Arácnido (Líneas de Advertencia Vibrantes Rojas y Amarillas)
+      ctx.shadowColor = "rgba(239, 68, 68, 0.95)";
+      ctx.shadowBlur = 24 + pulse * 0.2;
+      ctx.fillStyle = "rgba(239, 68, 68, 0.08)";
+
+      ctx.beginPath();
+      ctx.arc(0, -65 + bodyYOffset, 55 + pulse * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Rayos/Lineas del Sentido Arácnido sobre la cabeza
+      ctx.strokeStyle = (this.tick % 6 > 3) ? "#facc15" : "#ef4444";
+      ctx.lineWidth = 2.2;
+      const headCenterY = -110 + bodyYOffset;
+
+      for (let a = -3; a <= 3; a++) {
+        const radAngle = (a * Math.PI) / 10 - Math.PI / 2;
+        const startR = 18;
+        const endR = 32 + (Math.sin(this.tick * 0.3 + a) * 6);
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(radAngle) * startR, headCenterY + Math.sin(radAngle) * startR);
+        ctx.lineTo(Math.cos(radAngle) * endR, headCenterY + Math.sin(radAngle) * endR);
+        ctx.stroke();
+      }
+    } else if (this.id === "JONESY") {
+      // Jonesy: Escudo de Poción Azul (Shield 100) y Destellos de Victoria Royale / Tormenta Fortnite
+      ctx.shadowColor = "rgba(14, 165, 233, 0.95)";
+      ctx.shadowBlur = 25 + pulse * 0.2;
+      ctx.fillStyle = "rgba(14, 165, 233, 0.12)";
+
+      ctx.beginPath();
+      ctx.arc(0, -68 + bodyYOffset, 56 + pulse * 0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Anillo de Escudo Táctico de Poción Azul
+      ctx.strokeStyle = (this.tick % 8 > 4) ? "#38bdf8" : "#0284c7";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, -68 + bodyYOffset, 60 + pulse * 0.1, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Destellos dorados Victory Royale sobre la cabeza
+      const time = this.tick * 0.05;
+      for (let p = 0; p < 4; p++) {
+        const starAngle = time + (p * Math.PI) / 2;
+        const sx = Math.cos(starAngle) * 35;
+        const sy = -125 + bodyYOffset + Math.sin(starAngle) * 8;
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
     ctx.restore();
@@ -6021,7 +6569,7 @@ export class Fighter {
     ctx.fillStyle = cShorts;
     ctx.fillRect(-15, -55 + bodyYOffset, 12, 16);
     ctx.fillRect(3, -55 + bodyYOffset, 12, 16);
-    // Cinturón naranja con hebilla redonda dorada parodia
+    // Cinturón naranja con hebilla redonda dorada
     ctx.fillStyle = "#e67e22";
     ctx.fillRect(-15, -59 + bodyYOffset, 30, 5);
     ctx.fillStyle = "#f1c40f";
@@ -6099,7 +6647,7 @@ export class Fighter {
     ctx.closePath();
     ctx.fill();
 
-    // Cinta azul del sombrero con las dos caras parodia (feliz/triste)
+    // Cinta azul del sombrero con las dos caras icónicas (feliz/triste)
     ctx.fillStyle = "#2980b9";
     ctx.fillRect(-10, headY - 12, 20, 3.5);
 
@@ -6428,7 +6976,7 @@ export class Fighter {
       ctx.fill();
       ctx.restore();
 
-      // Si es el ataque especial "Partida Divina" (Kamusari parodia con onda de choque masiva)
+      // Si es el ataque especial "Partida Divina" (Kamusari con onda de choque de Haki masiva)
       if (this.state === FighterState.HITTING_SPECIAL) {
         ctx.save();
         ctx.shadowColor = "#e11d48";
@@ -6486,5 +7034,2365 @@ export class Fighter {
       ctx.restore();
     }
   }
+
+  private drawVader(ctx: CanvasRenderingContext2D, bodyYOffset: number, waveScale: number) {
+    const cArmor = "#111111"; // Vader's armor is black
+    const cHelmet = "#0a0a0a";
+    const cCape = "#060606";
+    const cChestLights = "#ef4444"; // Red chest controls
+    const cChestLightsBlue = "#3b82f6"; // Blue chest controls
+
+    const headY = -115 + bodyYOffset;
+    const isAttacking = this.state === FighterState.HITTING_FAST || this.state === FighterState.HITTING_KICK || this.state === FighterState.HITTING_SPECIAL;
+
+    // 1. CAPA NEGRA TRASERA FLOTANTE
+    ctx.save();
+    ctx.fillStyle = cCape;
+    const capeWiggle = Math.sin(this.tick * 0.12) * 5;
+    ctx.beginPath();
+    ctx.moveTo(-18, -95 + bodyYOffset);
+    ctx.lineTo(18, -95 + bodyYOffset);
+    ctx.quadraticCurveTo(28 + capeWiggle, -55 + bodyYOffset, 24 + capeWiggle, 0 + bodyYOffset);
+    ctx.lineTo(-24 - capeWiggle, 0 + bodyYOffset);
+    ctx.quadraticCurveTo(-28 - capeWiggle, -55 + bodyYOffset, -18, -95 + bodyYOffset);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    // 2. PIERNAS DE ARMADURA
+    ctx.fillStyle = cArmor;
+    ctx.fillRect(-15, -12 + bodyYOffset, 8, 12);
+    ctx.fillRect(7, -12 + bodyYOffset, 8, 12);
+    ctx.fillRect(-12, -35 + bodyYOffset, 5, 24);
+    ctx.fillRect(7, -35 + bodyYOffset, 5, 24);
+
+    // Pantalones/Faldón de armadura negra
+    ctx.fillStyle = cHelmet;
+    ctx.fillRect(-16, -58 + bodyYOffset, 32, 24);
+
+    // Cinturón con hebilla plateada e indicadores luminosos
+    ctx.fillStyle = "#333333";
+    ctx.fillRect(-16, -64 + bodyYOffset, 32, 6);
+    // Hebilla plateada
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillRect(-4, -65 + bodyYOffset, 8, 8);
+    // Caja de control del cinturón (verde/rojo)
+    ctx.fillStyle = "#22c55e";
+    ctx.fillRect(-12, -63 + bodyYOffset, 3, 4);
+    ctx.fillStyle = "#ef4444";
+    ctx.fillRect(9, -63 + bodyYOffset, 3, 4);
+
+    // 3. TORSO (Pecho blindado imponente con respirador)
+    ctx.fillStyle = cArmor;
+    ctx.beginPath();
+    ctx.ellipse(0, -86 + bodyYOffset, 18 * waveScale, 26, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Hombreras de armadura rígida
+    ctx.fillStyle = "#1e1e1e";
+    ctx.beginPath();
+    ctx.ellipse(-16, -92 + bodyYOffset, 7, 4, -0.2, 0, Math.PI * 2);
+    ctx.ellipse(16, -92 + bodyYOffset, 7, 4, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Caja de control del Pecho de Vader (Botones característicos)
+    ctx.fillStyle = "#1e1e1e";
+    ctx.fillRect(-8, -88 + bodyYOffset, 16, 14);
+    ctx.strokeStyle = "#334155";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(-8, -88 + bodyYOffset, 16, 14);
+
+    // Botones (Leds de colores rojo, azul, blanco)
+    ctx.fillStyle = cChestLights;
+    ctx.fillRect(-5, -84 + bodyYOffset, 2.5, 2.5);
+    ctx.fillRect(-5, -80 + bodyYOffset, 2.5, 2.5);
+    ctx.fillStyle = cChestLightsBlue;
+    ctx.fillRect(2.5, -84 + bodyYOffset, 2.5, 2.5);
+    ctx.fillRect(2.5, -80 + bodyYOffset, 2.5, 2.5);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(-1, -84 + bodyYOffset, 2, 2);
+
+    // Cadena de la capa alrededor del cuello
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(-14, -98 + bodyYOffset);
+    ctx.lineTo(14, -98 + bodyYOffset);
+    ctx.stroke();
+
+    // 4. CASCO ICÓNICO DE DARTH VADER
+    // Cuello del casco
+    ctx.fillStyle = cHelmet;
+    ctx.beginPath();
+    ctx.moveTo(-16, headY - 4);
+    ctx.lineTo(16, headY - 4);
+    ctx.lineTo(12, headY + 12);
+    ctx.lineTo(-12, headY + 12);
+    ctx.closePath();
+    ctx.fill();
+
+    // Cráneo esférico del casco
+    ctx.beginPath();
+    ctx.arc(0, headY, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Visera ensanchada de Vader (la máscara de gas/respirador triangular)
+    ctx.beginPath();
+    ctx.moveTo(-12, headY + 2);
+    ctx.lineTo(12, headY + 2);
+    ctx.lineTo(15, headY + 11);
+    ctx.lineTo(-15, headY + 11);
+    ctx.closePath();
+    ctx.fill();
+
+    // Máscara triangular inferior de la boca / Respirador
+    ctx.fillStyle = "#1e1e1e";
+    ctx.beginPath();
+    ctx.moveTo(-5, headY + 4);
+    ctx.lineTo(5, headY + 4);
+    ctx.lineTo(0, headY + 11);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ojos/Lentes oscuras rojizas/negras
+    ctx.fillStyle = "#220000";
+    ctx.beginPath();
+    ctx.ellipse(-5, headY - 1, 4, 3, 0.1, 0, Math.PI * 2);
+    ctx.ellipse(5, headY - 1, 4, 3, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ef4444";
+    ctx.fillRect(-4, headY - 1.5, 1, 1);
+    ctx.fillRect(4, headY - 1.5, 1, 1);
+
+    // Rayas plateadas de la rejilla de ventilación
+    ctx.strokeStyle = "#475569";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-2, headY + 6); ctx.lineTo(-2, headY + 9);
+    ctx.moveTo(0, headY + 5); ctx.lineTo(0, headY + 10);
+    ctx.moveTo(2, headY + 6); ctx.lineTo(2, headY + 9);
+    ctx.stroke();
+
+    // 5. BRAZOS, MOVIMIENTOS Y SABLE DE LUZ ROJO
+    if (isAttacking) {
+      const reach = 24 + this.punchStretch * 1.1;
+
+      // Brazo extendido
+      ctx.fillStyle = cArmor;
+      ctx.beginPath();
+      ctx.ellipse(reach * 0.45, -82 + bodyYOffset, reach * 0.45, 5, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Guante negro metálico
+      ctx.fillStyle = "#000000";
+      ctx.beginPath();
+      ctx.arc(reach, -82 + bodyYOffset, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // SABLE DE LUZ (Empuñadura y hoja brillante con resplandor)
+      ctx.save();
+      ctx.translate(reach, -82 + bodyYOffset);
+      ctx.rotate(-Math.PI * 0.15);
+
+      // Empuñadura cromada (plateada con tiras negras)
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(14, -4);
+      ctx.stroke();
+      
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(2, -0.5); ctx.lineTo(4, -1);
+      ctx.moveTo(6, -1.8); ctx.lineTo(8, -2.4);
+      ctx.moveTo(10, -3); ctx.lineTo(12, -3.6);
+      ctx.stroke();
+
+      // Hoja de Luz Roja Resplandeciente (Saber blade)
+      ctx.save();
+      ctx.shadowColor = "#ff0000";
+      ctx.shadowBlur = 18;
+      
+      // Núcleo Blanco brillante del sable de luz
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 3.8;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(14, -4);
+      ctx.lineTo(75, -20);
+      ctx.stroke();
+
+      // Resplandor exterior rojo
+      ctx.strokeStyle = "rgba(255, 0, 60, 0.75)";
+      ctx.lineWidth = 7.5;
+      ctx.beginPath();
+      ctx.moveTo(14, -4);
+      ctx.lineTo(75, -20);
+      ctx.stroke();
+
+      ctx.restore();
+      ctx.restore();
+
+      // CHISPAS O EFECTO DE RAYO ROJO/FUERZA OSCURA AL REDEDOR
+      ctx.save();
+      ctx.shadowColor = "#ff003c";
+      ctx.shadowBlur = 15;
+      ctx.strokeStyle = "#ff3b3b";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      let fX = reach;
+      let fY = -82 + bodyYOffset;
+      ctx.moveTo(fX, fY);
+      for (let j = 0; j < 3; j++) {
+        fX += 20 + Math.random() * 12;
+        fY += -10 + (Math.random() - 0.5) * 35;
+        ctx.lineTo(fX, fY);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+    } else {
+      // Brazo pasivo colgando o sosteniendo la empuñadura en el cinturón
+      ctx.fillStyle = cArmor;
+      ctx.beginPath();
+      ctx.ellipse(15, -78 + bodyYOffset, 4, 15, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Dibujar empuñadura colgada en cinturón
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(14, -68 + bodyYOffset);
+      ctx.lineTo(12, -56 + bodyYOffset);
+      ctx.stroke();
+    }
+  }
+
+  private drawScorpion(ctx: CanvasRenderingContext2D, bodyYOffset: number, waveScale: number) {
+    const cYellow = "#fbbf24"; // Shirai Ryu yellow
+    const cBlack = "#18181b"; // Dark undersuit
+    const cGold = "#d97706";
+    const cSilver = "#94a3b8";
+
+    const headY = -115 + bodyYOffset;
+    const isAttacking = this.state === FighterState.HITTING_FAST || this.state === FighterState.HITTING_KICK || this.state === FighterState.HITTING_SPECIAL;
+
+    // 1. ESPADAS CRUZADAS EN LA ESPALDA
+    ctx.save();
+    ctx.strokeStyle = cSilver;
+    ctx.lineWidth = 3;
+    // Espada 1 (Diagonal Izquierda)
+    ctx.beginPath();
+    ctx.moveTo(-10, -100 + bodyYOffset);
+    ctx.lineTo(-25, -125 + bodyYOffset);
+    ctx.stroke();
+    // Mango de Oro
+    ctx.strokeStyle = cGold;
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(-10, -100 + bodyYOffset);
+    ctx.lineTo(-5, -92 + bodyYOffset);
+    ctx.stroke();
+
+    // Espada 2 (Diagonal Derecha)
+    ctx.strokeStyle = cSilver;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(10, -100 + bodyYOffset);
+    ctx.lineTo(25, -125 + bodyYOffset);
+    ctx.stroke();
+    // Mango de Oro
+    ctx.strokeStyle = cGold;
+    ctx.lineWidth = 4.5;
+    ctx.beginPath();
+    ctx.moveTo(10, -100 + bodyYOffset);
+    ctx.lineTo(5, -92 + bodyYOffset);
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. PIERNAS (Negras con espinilleras amarillas)
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-14, -12 + bodyYOffset, 7, 12);
+    ctx.fillRect(7, -12 + bodyYOffset, 7, 12);
+    ctx.fillRect(-12, -35 + bodyYOffset, 5, 24);
+    ctx.fillRect(7, -35 + bodyYOffset, 5, 24);
+
+    // Rodilleras/Espinilleras amarillas de Scorpion
+    ctx.fillStyle = cYellow;
+    ctx.fillRect(-13, -25 + bodyYOffset, 7, 14);
+    ctx.fillRect(6, -25 + bodyYOffset, 7, 14);
+
+    // Pantalones/Faja ninja
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-15, -55 + bodyYOffset, 30, 20);
+
+    // Cinturón de cuero con hebilla plateada de calavera
+    ctx.fillStyle = "#3f3f46";
+    ctx.fillRect(-15, -60 + bodyYOffset, 30, 6);
+    ctx.fillStyle = cSilver;
+    ctx.fillRect(-3, -61 + bodyYOffset, 6, 8); // Hebilla
+
+    // 3. TORSO (Chaleco Shirai Ryu Amarillo sobre traje negro)
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.ellipse(0, -84 + bodyYOffset, 16 * waveScale, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tabardo Amarillo icónico cruzado en el pecho (Estilo ninja)
+    ctx.fillStyle = cYellow;
+    ctx.beginPath();
+    ctx.moveTo(-13, -94 + bodyYOffset);
+    ctx.lineTo(-4, -94 + bodyYOffset);
+    ctx.lineTo(-1, -60 + bodyYOffset);
+    ctx.lineTo(-10, -60 + bodyYOffset);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(13, -94 + bodyYOffset);
+    ctx.lineTo(4, -94 + bodyYOffset);
+    ctx.lineTo(1, -60 + bodyYOffset);
+    ctx.lineTo(10, -60 + bodyYOffset);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ribete negro en el centro
+    ctx.fillStyle = cGold;
+    ctx.fillRect(-1.5, -92 + bodyYOffset, 3, 32);
+
+    // Hombreras con tachuelas doradas
+    ctx.fillStyle = "#27272a";
+    ctx.beginPath();
+    ctx.ellipse(-15, -90 + bodyYOffset, 6, 4, -0.15, 0, Math.PI * 2);
+    ctx.ellipse(15, -90 + bodyYOffset, 6, 4, 0.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = cYellow;
+    ctx.fillRect(-17, -92 + bodyYOffset, 3, 3);
+    ctx.fillRect(14, -92 + bodyYOffset, 3, 3);
+
+    // 4. CABEZA (Capucha negra y máscara de Scorpion)
+    // Capucha negra envolvente
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.arc(0, headY, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rostro superior (piel pálida/cadavérica y ojos en blanco)
+    ctx.fillStyle = "#f4f4f5";
+    ctx.beginPath();
+    ctx.arc(0, headY - 1, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Capucha negra superior
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.arc(0, headY, 12, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    // Máscara protectora dorada/amarilla de Scorpion (diseño afilado)
+    ctx.fillStyle = cYellow;
+    ctx.beginPath();
+    ctx.moveTo(-9, headY + 2);
+    ctx.lineTo(9, headY + 2);
+    ctx.lineTo(6, headY + 11);
+    ctx.lineTo(-6, headY + 11);
+    ctx.closePath();
+    ctx.fill();
+
+    // Rejilla/Detalles de respiración negros de la máscara
+    ctx.strokeStyle = cBlack;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-4, headY + 5); ctx.lineTo(-2, headY + 9);
+    ctx.moveTo(0, headY + 4); ctx.lineTo(0, headY + 10);
+    ctx.moveTo(4, headY + 5); ctx.lineTo(2, headY + 9);
+    ctx.stroke();
+
+    // Ojos brillantes (glowing yellow-white specter eyes)
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "#fbbf24";
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.arc(-4, headY - 1.5, 2, 0, Math.PI * 2);
+    ctx.arc(4, headY - 1.5, 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0; // reset shadow
+
+    // 5. BRAZOS Y EL FAMOSO ARPÓN (GET OVER HERE!)
+    if (isAttacking) {
+      const reach = 24 + this.punchStretch * 1.1;
+
+      // Brazo extendido vestido de negro con brazalete amarillo
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.ellipse(reach * 0.45, -80 + bodyYOffset, reach * 0.45, 4.5, 0.08, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Brazalete amarillo
+      ctx.fillStyle = cYellow;
+      ctx.fillRect(reach * 0.35, -83 + bodyYOffset, 6, 6);
+
+      // Guantelete negro y mano
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.arc(reach, -80 + bodyYOffset, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // DIBUJAR ARPÓN DE CUERDA/CADENA CON PUNTA DE KUNAI
+      ctx.save();
+      ctx.translate(reach, -80 + bodyYOffset);
+
+      // Cuerda/Cadena afilada y tensa (Rojo/Gris)
+      ctx.strokeStyle = "#a1a1aa";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(85, -12);
+      ctx.stroke();
+      ctx.setLineDash([]); // reset
+
+      // Kunai metálico plateado en la punta
+      ctx.fillStyle = cSilver;
+      ctx.strokeStyle = "#4b5563";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(85, -12);
+      ctx.lineTo(97, -19); // Punta
+      ctx.lineTo(91, -9);
+      ctx.lineTo(89, -11);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Detalle de argolla dorada al final del kunai
+      ctx.strokeStyle = cGold;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(84, -11, 2.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Llamas decorativas del arpón (Fuego en la cuerda)
+      ctx.fillStyle = "rgba(239, 68, 68, 0.85)";
+      for (let i = 0; i < 4; i++) {
+        const fx = 15 + i * 20 + Math.random() * 5;
+        const fy = -2 - i * 2.5 + (Math.random() - 0.5) * 8;
+        ctx.beginPath();
+        ctx.arc(fx, fy, 3 + Math.random() * 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.restore();
+
+    } else {
+      // Brazo pasivo guardado listo para atacar
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.ellipse(13, -76 + bodyYOffset, 4.5, 13, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cYellow;
+      ctx.fillRect(11, -80 + bodyYOffset, 4, 8);
+    }
+  }
+
+  private drawSubZero(ctx: CanvasRenderingContext2D, bodyYOffset: number, waveScale: number) {
+    const cBlue = "#2563eb"; // Lin Kuei blue
+    const cCyan = "#22d3ee"; // Ice/Frost cyan
+    const cBlack = "#18181b";
+    const cSilver = "#cbd5e1";
+
+    const headY = -115 + bodyYOffset;
+    const isAttacking = this.state === FighterState.HITTING_FAST || this.state === FighterState.HITTING_KICK || this.state === FighterState.HITTING_SPECIAL;
+
+    // 1. ESPALDA: CRISTAL DE HIELO
+    ctx.save();
+    ctx.fillStyle = "rgba(34, 211, 238, 0.4)";
+    ctx.strokeStyle = cCyan;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-12, -90 + bodyYOffset);
+    ctx.lineTo(-24, -115 + bodyYOffset);
+    ctx.lineTo(-10, -105 + bodyYOffset);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. PIERNAS (Negras con espinilleras azules de Lin Kuei)
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-14, -12 + bodyYOffset, 7, 12);
+    ctx.fillRect(7, -12 + bodyYOffset, 7, 12);
+    ctx.fillRect(-12, -35 + bodyYOffset, 5, 24);
+    ctx.fillRect(7, -35 + bodyYOffset, 5, 24);
+
+    // Rodilleras/Espinilleras azules
+    ctx.fillStyle = cBlue;
+    ctx.fillRect(-13, -25 + bodyYOffset, 7, 14);
+    ctx.fillRect(6, -25 + bodyYOffset, 7, 14);
+
+    // Pantalones faja ninja
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-15, -55 + bodyYOffset, 30, 20);
+
+    // Cinturón Lin Kuei con runas heladas
+    ctx.fillStyle = "#1e3a8a";
+    ctx.fillRect(-15, -60 + bodyYOffset, 30, 6);
+    ctx.fillStyle = cCyan;
+    ctx.fillRect(-3, -61 + bodyYOffset, 6, 8); // runa central
+
+    // 3. TORSO (Chaleco Lin Kuei Azul sobre traje negro)
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.ellipse(0, -84 + bodyYOffset, 16 * waveScale, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tabardo Azul cruzado en el pecho (Estilo ninja glacial)
+    ctx.fillStyle = cBlue;
+    ctx.beginPath();
+    ctx.moveTo(-13, -94 + bodyYOffset);
+    ctx.lineTo(-4, -94 + bodyYOffset);
+    ctx.lineTo(-1, -60 + bodyYOffset);
+    ctx.lineTo(-10, -60 + bodyYOffset);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(13, -94 + bodyYOffset);
+    ctx.lineTo(4, -94 + bodyYOffset);
+    ctx.lineTo(1, -60 + bodyYOffset);
+    ctx.lineTo(10, -60 + bodyYOffset);
+    ctx.closePath();
+    ctx.fill();
+
+    // Adornos plateados / runas de hielo en el pecho
+    ctx.fillStyle = cCyan;
+    ctx.fillRect(-1, -92 + bodyYOffset, 2.5, 32);
+
+    // Hombreras de hielo afilado (Criogénicas)
+    ctx.fillStyle = "rgba(34, 211, 238, 0.75)";
+    ctx.beginPath();
+    ctx.ellipse(-15, -90 + bodyYOffset, 6, 5, -0.1, 0, Math.PI * 2);
+    ctx.ellipse(15, -90 + bodyYOffset, 6, 5, 0.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4. CABEZA (Capucha Lin Kuei y máscara de Sub-Zero)
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.arc(0, headY, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rostro (piel pálida con mirada congelante)
+    ctx.fillStyle = "#e2e8f0";
+    ctx.beginPath();
+    ctx.arc(0, headY - 1, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Capucha azul/negra
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.arc(0, headY, 12, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    // Máscara azul metálica de Sub-Zero (con detalles gélidos)
+    ctx.fillStyle = cBlue;
+    ctx.beginPath();
+    ctx.moveTo(-9, headY + 2);
+    ctx.lineTo(9, headY + 2);
+    ctx.lineTo(6, headY + 11);
+    ctx.lineTo(-6, headY + 11);
+    ctx.closePath();
+    ctx.fill();
+
+    // Detalles helados celestes en la máscara
+    ctx.fillStyle = cCyan;
+    ctx.fillRect(-3, headY + 4, 6, 2);
+
+    // Ojos brillantes (glowing cyan ice eyes)
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "#06b6d4";
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.arc(-4, headY - 1.5, 2, 0, Math.PI * 2);
+    ctx.arc(4, headY - 1.5, 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0; // reset
+
+    // 5. BRAZOS Y DAGAS DE HIELO
+    if (isAttacking) {
+      const reach = 24 + this.punchStretch * 1.1;
+
+      // Brazo extendido
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.ellipse(reach * 0.45, -80 + bodyYOffset, reach * 0.45, 4.5, 0.08, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Brazalete azul
+      ctx.fillStyle = cBlue;
+      ctx.fillRect(reach * 0.35, -83 + bodyYOffset, 6, 6);
+
+      // Mano congelada
+      ctx.fillStyle = cCyan;
+      ctx.beginPath();
+      ctx.arc(reach, -80 + bodyYOffset, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // DAGA DE HIELO CRISTALIZADA EN MANO
+      ctx.save();
+      ctx.translate(reach, -80 + bodyYOffset);
+      ctx.rotate(-Math.PI * 0.1);
+
+      // Núcleo blanco de la espada de hielo
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "#22d3ee";
+      ctx.shadowBlur = 15;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(48, -12); // Tallo de la hoja
+      ctx.lineTo(42, -5);
+      ctx.lineTo(5, 5);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cuerpo exterior de hielo translúcido cian
+      ctx.fillStyle = "rgba(34, 211, 238, 0.6)";
+      ctx.beginPath();
+      ctx.moveTo(-2, 2);
+      ctx.lineTo(55, -15); // Punta afilada gélida
+      ctx.lineTo(45, -3);
+      ctx.lineTo(5, 8);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+
+      // Vapor/Escarcha cayendo de la mano
+      ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+      for (let i = 0; i < 3; i++) {
+        const vx = reach + (Math.random() - 0.5) * 15;
+        const vy = -80 + bodyYOffset + Math.random() * 15;
+        ctx.beginPath();
+        ctx.arc(vx, vy, 1.5 + Math.random() * 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+    } else {
+      // Brazo pasivo
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.ellipse(13, -76 + bodyYOffset, 4.5, 13, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cBlue;
+      ctx.fillRect(11, -80 + bodyYOffset, 4, 8);
+    }
+  }
+
+  private drawReptile(ctx: CanvasRenderingContext2D, bodyYOffset: number, waveScale: number) {
+    const cGreen = "#15803d"; // Reptilian dark green
+    const cAcid = "#22c55e"; // Bright acid green
+    const cBlack = "#18181b";
+    const cSkin = "#166534"; // Scaly skin
+
+    const headY = -115 + bodyYOffset;
+    const isAttacking = this.state === FighterState.HITTING_FAST || this.state === FighterState.HITTING_KICK || this.state === FighterState.HITTING_SPECIAL;
+
+    // 1. PIERNAS (Negras con espinilleras escamosas verdes)
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-14, -12 + bodyYOffset, 7, 12);
+    ctx.fillRect(7, -12 + bodyYOffset, 7, 12);
+    ctx.fillRect(-12, -35 + bodyYOffset, 5, 24);
+    ctx.fillRect(7, -35 + bodyYOffset, 5, 24);
+
+    // Rodilleras/Espinilleras escamosas
+    ctx.fillStyle = cGreen;
+    ctx.fillRect(-13, -25 + bodyYOffset, 7, 14);
+    ctx.fillRect(6, -25 + bodyYOffset, 7, 14);
+
+    // Pantalones faja ninja escamosa
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-15, -55 + bodyYOffset, 30, 20);
+
+    // Cinturón con hebilla de serpiente
+    ctx.fillStyle = "#022c22";
+    ctx.fillRect(-15, -60 + bodyYOffset, 30, 6);
+    ctx.fillStyle = cAcid;
+    ctx.fillRect(-3, -61 + bodyYOffset, 6, 8); // ojo de reptil central
+
+    // 3. TORSO (Chaleco verde con textura escamosa sobre traje negro)
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.ellipse(0, -84 + bodyYOffset, 16 * waveScale, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tabardo Verde escamoso cruzado en el pecho (Reptile)
+    ctx.fillStyle = cGreen;
+    ctx.beginPath();
+    ctx.moveTo(-13, -94 + bodyYOffset);
+    ctx.lineTo(-4, -94 + bodyYOffset);
+    ctx.lineTo(-1, -60 + bodyYOffset);
+    ctx.lineTo(-10, -60 + bodyYOffset);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(13, -94 + bodyYOffset);
+    ctx.lineTo(4, -94 + bodyYOffset);
+    ctx.lineTo(1, -60 + bodyYOffset);
+    ctx.lineTo(10, -60 + bodyYOffset);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ribete de ácido brillante
+    ctx.fillStyle = cAcid;
+    ctx.fillRect(-1, -92 + bodyYOffset, 2.5, 32);
+
+    // Hombreras de caparazón verde reptiliano
+    ctx.fillStyle = "#14532d";
+    ctx.beginPath();
+    ctx.ellipse(-15, -90 + bodyYOffset, 6, 4.5, -0.15, 0, Math.PI * 2);
+    ctx.ellipse(15, -90 + bodyYOffset, 6, 4.5, 0.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4. CABEZA (Capucha reptiliana verde oscuro y máscara reptiliana)
+    ctx.fillStyle = cGreen;
+    ctx.beginPath();
+    ctx.arc(0, headY, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rostro escamoso verde pálido
+    ctx.fillStyle = cSkin;
+    ctx.beginPath();
+    ctx.arc(0, headY - 1, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Capucha superior
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.arc(0, headY, 12, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    // Máscara verde afilada (Estilo boca de cocodrilo/serpiente con dientes marcados)
+    ctx.fillStyle = cGreen;
+    ctx.beginPath();
+    ctx.moveTo(-9, headY + 2);
+    ctx.lineTo(9, headY + 2);
+    ctx.lineTo(6, headY + 11);
+    ctx.lineTo(-6, headY + 11);
+    ctx.closePath();
+    ctx.fill();
+
+    // Dientes/Marcas de serpiente en la máscara
+    ctx.strokeStyle = "#16a34a";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(-5, headY + 6); ctx.lineTo(-3, headY + 10);
+    ctx.moveTo(-1, headY + 5); ctx.lineTo(-1, headY + 10);
+    ctx.moveTo(1, headY + 5); ctx.lineTo(1, headY + 10);
+    ctx.moveTo(5, headY + 6); ctx.lineTo(3, headY + 10);
+    ctx.stroke();
+
+    // Ojos brillantes (glowing yellow-green reptile eyes with vertical slits)
+    ctx.fillStyle = "#fbbf24";
+    ctx.shadowColor = "#22c55e";
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.arc(-4, headY - 1.5, 2, 0, Math.PI * 2);
+    ctx.arc(4, headY - 1.5, 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0; // reset
+
+    // Pupilas rasgadas de reptil
+    ctx.strokeStyle = "#000000";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(-4, headY - 3); ctx.lineTo(-4, headY);
+    ctx.moveTo(4, headY - 3); ctx.lineTo(4, headY);
+    ctx.stroke();
+
+    // 5. BRAZOS Y EMBESTIDA DE GARRAS / ÁCIDO
+    if (isAttacking) {
+      const reach = 24 + this.punchStretch * 1.1;
+
+      // Brazo verde extendido
+      ctx.fillStyle = cGreen;
+      ctx.beginPath();
+      ctx.ellipse(reach * 0.45, -80 + bodyYOffset, reach * 0.45, 4.5, 0.08, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Brazalete verde escamoso
+      ctx.fillStyle = cSkin;
+      ctx.fillRect(reach * 0.35, -83 + bodyYOffset, 6, 6);
+
+      // Garra de Reptil verde y ácida
+      ctx.fillStyle = cAcid;
+      ctx.beginPath();
+      ctx.arc(reach, -80 + bodyYOffset, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // EFECTO DE ESCUPITAJO / FLUJO DE ÁCIDO VERDE ESPESO
+      ctx.save();
+      ctx.translate(reach, -80 + bodyYOffset);
+
+      // Gotas de ácido de diferentes tamaños con resplandor
+      ctx.fillStyle = "rgba(34, 197, 94, 0.85)";
+      ctx.shadowColor = "#22c55e";
+      ctx.shadowBlur = 12;
+
+      ctx.beginPath();
+      ctx.ellipse(25, -5, 12, 6, -0.05, 0, Math.PI * 2);
+      ctx.ellipse(45, -9, 8, 4, -0.05, 0, Math.PI * 2);
+      ctx.ellipse(60, -12, 5, 2.5, -0.05, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Pequeñas burbujas ácidas salpicando alrededor
+      ctx.strokeStyle = "#4ade80";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(15, -12, 3, 0, Math.PI * 2);
+      ctx.arc(35, 2, 4, 0, Math.PI * 2);
+      ctx.arc(52, -2, 2.5, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.restore();
+
+    } else {
+      // Brazo pasivo
+      ctx.fillStyle = cGreen;
+      ctx.beginPath();
+      ctx.ellipse(13, -76 + bodyYOffset, 4.5, 13, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cGreen;
+      ctx.fillRect(11, -80 + bodyYOffset, 4, 8);
+    }
+  }
+
+  private drawCyrax(ctx: CanvasRenderingContext2D, bodyYOffset: number, waveScale: number) {
+    const cYellow = "#eab308"; // Cyrax mustard yellow
+    const cBlack = "#0f172a"; // Tech dark joints
+    const cSilver = "#94a3b8";
+    const cGreenEnergy = "#22c55e"; // Net / bomb glowing energy
+
+    const headY = -115 + bodyYOffset;
+    const isAttacking = this.state === FighterState.HITTING_FAST || this.state === FighterState.HITTING_KICK || this.state === FighterState.HITTING_SPECIAL;
+
+    // 1. ESPALDA: REPRODUCTOR DE CABLES / DREADLOCKS CIBERNÉTICOS
+    ctx.save();
+    ctx.strokeStyle = cBlack;
+    ctx.lineWidth = 2.5;
+    // Cables cibernéticos colgantes flotando en el aire
+    for (let i = 0; i < 4; i++) {
+      const wiggle = Math.sin(this.tick * 0.15 + i) * 6;
+      ctx.beginPath();
+      ctx.moveTo(-8 + i * 5, -108 + bodyYOffset);
+      ctx.quadraticCurveTo(-14 - i * 2, -90 + bodyYOffset, -12 - i * 3 + wiggle, -65 + bodyYOffset);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // 2. PIERNAS DE CYBORG (Negras con armadura metálica mostaza)
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-14, -12 + bodyYOffset, 7, 12);
+    ctx.fillRect(7, -12 + bodyYOffset, 7, 12);
+    ctx.fillRect(-12, -35 + bodyYOffset, 5, 24);
+    ctx.fillRect(7, -35 + bodyYOffset, 5, 24);
+
+    // Botas y espinilleras cibernéticas mostaza de Cyrax
+    ctx.fillStyle = cYellow;
+    ctx.fillRect(-14, -26 + bodyYOffset, 8, 15);
+    ctx.fillRect(6, -26 + bodyYOffset, 8, 15);
+    ctx.fillStyle = cSilver;
+    ctx.fillRect(-12, -22 + bodyYOffset, 4, 4); // luces tecnológicas
+    ctx.fillRect(8, -22 + bodyYOffset, 4, 4);
+
+    // Faldón de armadura negra
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-15, -55 + bodyYOffset, 30, 20);
+
+    // Cinturón táctico cibernético
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(-15, -60 + bodyYOffset, 30, 6);
+    ctx.fillStyle = cYellow;
+    ctx.fillRect(-4, -62 + bodyYOffset, 8, 9); // Caja de batería central
+
+    // 3. TORSO (Pecho blindado cibernético de alta tecnología de Cyrax LK-4D4)
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.ellipse(0, -84 + bodyYOffset, 17 * waveScale, 25, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Placas de armadura del pecho amarillas
+    ctx.fillStyle = cYellow;
+    ctx.fillRect(-14, -92 + bodyYOffset, 28, 14);
+    ctx.fillRect(-12, -78 + bodyYOffset, 24, 16);
+
+    // Ranura de apertura de red de plasma en el centro del pecho
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-4, -84 + bodyYOffset, 8, 16);
+    ctx.strokeStyle = cSilver;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(-4, -84 + bodyYOffset, 8, 16);
+    
+    // Luces verdes de estado cibernético en el pecho
+    ctx.fillStyle = cGreenEnergy;
+    ctx.fillRect(-2, -80 + bodyYOffset, 4, 3);
+
+    // Hombreras metálicas protectoras masivas
+    ctx.fillStyle = cYellow;
+    ctx.beginPath();
+    ctx.ellipse(-16, -92 + bodyYOffset, 7, 5, -0.2, 0, Math.PI * 2);
+    ctx.ellipse(16, -92 + bodyYOffset, 7, 5, 0.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-17, -94 + bodyYOffset, 4, 2);
+    ctx.fillRect(13, -94 + bodyYOffset, 4, 2);
+
+    // 4. CABEZA (Casco icónico del Cyborg Amarillo Cyrax)
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.arc(0, headY, 11, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Frente y sienes amarillas blindadas del casco
+    ctx.fillStyle = cYellow;
+    ctx.beginPath();
+    ctx.ellipse(0, headY - 1, 10, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Placa inferior mandibular de metal negro
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.moveTo(-10, headY + 2);
+    ctx.lineTo(10, headY + 2);
+    ctx.lineTo(6, headY + 11);
+    ctx.lineTo(-6, headY + 11);
+    ctx.closePath();
+    ctx.fill();
+
+    // Detalle de respirador de robot plateado
+    ctx.fillStyle = cSilver;
+    ctx.fillRect(-2, headY + 5, 4, 5);
+
+    // Visor ocular / Sensores verdes brillantes del cyborg (con resplandor cibernético)
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "#22c55e";
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    // Visor en forma de banda/ojos horizontales tecnológicos
+    ctx.ellipse(-4, headY - 1.5, 3, 1.5, 0.05, 0, Math.PI * 2);
+    ctx.ellipse(4, headY - 1.5, 3, 1.5, -0.05, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0; // reset
+
+    // 5. BRAZOS METÁLICOS Y RED DE PLASMA EN MANO / BOMBA EN ATAQUE
+    if (isAttacking) {
+      const reach = 24 + this.punchStretch * 1.1;
+
+      // Brazo robótico extendido
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.ellipse(reach * 0.45, -80 + bodyYOffset, reach * 0.45, 5, 0.08, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Placas protectoras amarillas del antebrazo
+      ctx.fillStyle = cYellow;
+      ctx.fillRect(reach * 0.35, -83 + bodyYOffset, 12, 6);
+
+      // Puño de metal negro
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.arc(reach, -80 + bodyYOffset, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // DIBUJAR EFECTO DE RED DE PLASMA VERDE O BOMBA DIGITAL
+      ctx.save();
+      ctx.translate(reach, -80 + bodyYOffset);
+
+      // Esfera o Red de energía verde resplandeciente
+      ctx.fillStyle = "rgba(34, 197, 94, 0.45)";
+      ctx.strokeStyle = cGreenEnergy;
+      ctx.lineWidth = 2;
+      ctx.shadowColor = "#22c55e";
+      ctx.shadowBlur = 18;
+
+      ctx.beginPath();
+      ctx.arc(20, -5, 15 + Math.sin(this.tick * 0.2) * 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Patrón de cuadrícula digital de la Red dentro de la esfera
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.75)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      // Líneas horizontales
+      ctx.moveTo(10, -10); ctx.lineTo(30, -10);
+      ctx.moveTo(6, -5); ctx.lineTo(34, -5);
+      ctx.moveTo(8, 0); ctx.lineTo(32, 0);
+      // Líneas verticales
+      ctx.moveTo(15, -14); ctx.lineTo(15, 4);
+      ctx.moveTo(20, -15); ctx.lineTo(20, 5);
+      ctx.moveTo(25, -14); ctx.lineTo(25, 4);
+      ctx.stroke();
+
+      ctx.restore();
+
+    } else {
+      // Brazo pasivo
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.ellipse(13, -76 + bodyYOffset, 4.5, 13, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cYellow;
+      ctx.fillRect(11, -80 + bodyYOffset, 4, 8);
+    }
+  }
+
+  /**
+   * Renderiza a Floyd (El Ninja Rosa Secreto de Mortal Kombat)
+   */
+  private drawFloyd(ctx: CanvasRenderingContext2D, bodyYOffset: number, waveScale: number) {
+    const cPink = "#ec4899"; // Pink Ninja Gi / Tabard
+    const cHotPink = "#f43f5e";
+    const cBlack = "#18181b"; // Dark undersuit
+    const cSilver = "#cbd5e1";
+    const cNeonMagenta = "#d946ef";
+
+    const headY = -115 + bodyYOffset;
+    const isAttacking = this.state === FighterState.HITTING_FAST || this.state === FighterState.HITTING_KICK || this.state === FighterState.HITTING_SPECIAL;
+
+    // 1. Dagas de Plasma / Sai de Cobre en la espalda
+    ctx.save();
+    ctx.strokeStyle = cSilver;
+    ctx.lineWidth = 3;
+    // Daga 1 (Diagonal Izquierda)
+    ctx.beginPath();
+    ctx.moveTo(-8, -98 + bodyYOffset);
+    ctx.lineTo(-24, -122 + bodyYOffset);
+    ctx.stroke();
+    // Daga 2 (Diagonal Derecha)
+    ctx.beginPath();
+    ctx.moveTo(8, -98 + bodyYOffset);
+    ctx.lineTo(24, -122 + bodyYOffset);
+    ctx.stroke();
+
+    // Empuñaduras rosas
+    ctx.strokeStyle = cPink;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-8, -98 + bodyYOffset); ctx.lineTo(-4, -90 + bodyYOffset);
+    ctx.moveTo(8, -98 + bodyYOffset); ctx.lineTo(4, -90 + bodyYOffset);
+    ctx.stroke();
+    ctx.restore();
+
+    // 2. PIERNAS (Negras con espinilleras rosa neón)
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-14, -12 + bodyYOffset, 7, 12);
+    ctx.fillRect(7, -12 + bodyYOffset, 7, 12);
+    ctx.fillRect(-12, -35 + bodyYOffset, 5, 24);
+    ctx.fillRect(7, -35 + bodyYOffset, 5, 24);
+
+    // Espinilleras rosa de Floyd
+    ctx.fillStyle = cPink;
+    ctx.fillRect(-13, -25 + bodyYOffset, 7, 14);
+    ctx.fillRect(6, -25 + bodyYOffset, 7, 14);
+
+    // Pantalones/Faja
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-15, -55 + bodyYOffset, 30, 20);
+
+    // Cinturón de ninja con hebilla metálica rosada
+    ctx.fillStyle = "#3f3f46";
+    ctx.fillRect(-15, -60 + bodyYOffset, 30, 6);
+    ctx.fillStyle = cNeonMagenta;
+    ctx.fillRect(-3, -61 + bodyYOffset, 6, 8); // Hebilla
+
+    // 3. TORSO (Tabardo Rosa icónico de Ninja sobre traje negro)
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.ellipse(0, -84 + bodyYOffset, 16 * waveScale, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tabardo Rosa cruzado en el pecho
+    ctx.fillStyle = cPink;
+    ctx.beginPath();
+    ctx.moveTo(-13, -94 + bodyYOffset);
+    ctx.lineTo(-4, -94 + bodyYOffset);
+    ctx.lineTo(-1, -60 + bodyYOffset);
+    ctx.lineTo(-10, -60 + bodyYOffset);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(13, -94 + bodyYOffset);
+    ctx.lineTo(4, -94 + bodyYOffset);
+    ctx.lineTo(1, -60 + bodyYOffset);
+    ctx.lineTo(10, -60 + bodyYOffset);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ribete de luz magenta en el centro
+    ctx.fillStyle = cHotPink;
+    ctx.fillRect(-1.5, -92 + bodyYOffset, 3, 32);
+
+    // Hombreras
+    ctx.fillStyle = "#27272a";
+    ctx.beginPath();
+    ctx.ellipse(-15, -90 + bodyYOffset, 6, 4, -0.15, 0, Math.PI * 2);
+    ctx.ellipse(15, -90 + bodyYOffset, 6, 4, 0.15, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = cPink;
+    ctx.fillRect(-17, -92 + bodyYOffset, 3, 3);
+    ctx.fillRect(14, -92 + bodyYOffset, 3, 3);
+
+    // 4. CABEZA (Capucha negra y máscara de Ninja Rosa)
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.arc(0, headY, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Rostro pálido
+    ctx.fillStyle = "#f4f4f5";
+    ctx.beginPath();
+    ctx.arc(0, headY - 1, 8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Capucha superior
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.arc(0, headY, 12, Math.PI, Math.PI * 2);
+    ctx.fill();
+
+    // Máscara rosa
+    ctx.fillStyle = cPink;
+    ctx.beginPath();
+    ctx.moveTo(-9, headY + 2);
+    ctx.lineTo(9, headY + 2);
+    ctx.lineTo(6, headY + 11);
+    ctx.lineTo(-6, headY + 11);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ranuras de ventilación negras de la máscara
+    ctx.strokeStyle = cBlack;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(-4, headY + 5); ctx.lineTo(-2, headY + 9);
+    ctx.moveTo(0, headY + 4); ctx.lineTo(0, headY + 10);
+    ctx.moveTo(4, headY + 5); ctx.lineTo(2, headY + 9);
+    ctx.stroke();
+
+    // Ojos magenta/rosa brillante
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "#f472b6";
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.arc(-4, headY - 1.5, 2, 0, Math.PI * 2);
+    ctx.arc(4, headY - 1.5, 2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // 5. BRAZOS Y ATAQUE PRISMÁTICO SÓNICO ROSA
+    if (isAttacking) {
+      const reach = 24 + this.punchStretch * 1.1;
+
+      // Brazo extendido vestido de negro con brazalete rosa
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.ellipse(reach * 0.45, -80 + bodyYOffset, reach * 0.45, 4.5, 0.08, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Brazalete rosa
+      ctx.fillStyle = cPink;
+      ctx.fillRect(reach * 0.35, -83 + bodyYOffset, 6, 6);
+
+      // Guantelete negro y mano
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.arc(reach, -80 + bodyYOffset, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // PROYECCIÓN DE RAYO DE PRISMA Y ONDA ROSA FLUIDA
+      ctx.save();
+      ctx.translate(reach, -80 + bodyYOffset);
+
+      // Esfera/Onda de energía rosa resplandeciente
+      ctx.fillStyle = "rgba(236, 72, 153, 0.45)";
+      ctx.strokeStyle = cNeonMagenta;
+      ctx.lineWidth = 2.5;
+      ctx.shadowColor = "#ec4899";
+      ctx.shadowBlur = 20;
+
+      ctx.beginPath();
+      ctx.arc(25, -2, 18 + Math.sin(this.tick * 0.25) * 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Haz espectral del Prisma (Referencia sutil a la luz prismática de Floyd)
+      const colors = ["#ef4444", "#f97316", "#eab308", "#22c55e", "#06b6d4", "#a855f7"];
+      for (let i = 0; i < colors.length; i++) {
+        ctx.strokeStyle = colors[i];
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(15, -12 + i * 4);
+        ctx.lineTo(85, -20 + i * 7);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    } else {
+      // Brazo pasivo
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.ellipse(13, -76 + bodyYOffset, 4.5, 13, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cPink;
+      ctx.fillRect(11, -80 + bodyYOffset, 4, 8);
+    }
+  }
+
+  /**
+   * Renderiza a Hinati (El Cuervo Volador de Karasno / Vóley Sónico)
+   */
+  private drawHinata(ctx: CanvasRenderingContext2D, bodyYOffset: number, waveScale: number) {
+    const cOrange = "#f97316"; // Karasuno Orange
+    const cDarkOrange = "#ea580c";
+    const cBlack = "#18181b"; // Karasuno Black Uniform
+    const cWhite = "#ffffff";
+    const cSkin = "#fed7aa"; // Skin tone
+
+    const headY = -108 + bodyYOffset;
+    const isAttacking = this.state === FighterState.HITTING_FAST || this.state === FighterState.HITTING_KICK || this.state === FighterState.HITTING_SPECIAL;
+
+    // 1. SILUETA DE ALAS DE CUERVO SOMBRÍAS (Aura del Cuervo Karasuno)
+    if (isAttacking || this.state === FighterState.JUMPING) {
+      ctx.save();
+      ctx.fillStyle = "rgba(24, 24, 27, 0.65)";
+      ctx.strokeStyle = cOrange;
+      ctx.lineWidth = 1.5;
+      // Ala izquierda
+      ctx.beginPath();
+      ctx.moveTo(-10, -85 + bodyYOffset);
+      ctx.quadraticCurveTo(-45, -130 + bodyYOffset, -55, -90 + bodyYOffset);
+      ctx.quadraticCurveTo(-35, -75 + bodyYOffset, -10, -75 + bodyYOffset);
+      ctx.fill();
+      ctx.stroke();
+
+      // Ala derecha
+      ctx.beginPath();
+      ctx.moveTo(10, -85 + bodyYOffset);
+      ctx.quadraticCurveTo(45, -130 + bodyYOffset, 55, -90 + bodyYOffset);
+      ctx.quadraticCurveTo(35, -75 + bodyYOffset, 10, -75 + bodyYOffset);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 2. PIERNAS Y RODILLERAS BLANCAS DE VOLEY
+    // Pantalones cortos negros
+    ctx.fillStyle = cBlack;
+    ctx.fillRect(-13, -52 + bodyYOffset, 26, 18);
+    // Franja lateral naranja
+    ctx.fillStyle = cOrange;
+    ctx.fillRect(-13, -50 + bodyYOffset, 2.5, 14);
+    ctx.fillRect(10.5, -50 + bodyYOffset, 2.5, 14);
+
+    // Piernas (Piel)
+    ctx.fillStyle = cSkin;
+    ctx.fillRect(-11, -34 + bodyYOffset, 8, 22);
+    ctx.fillRect(3, -34 + bodyYOffset, 8, 22);
+
+    // Rodilleras de Vóley Blancas
+    ctx.fillStyle = cWhite;
+    ctx.beginPath();
+    ctx.roundRect(-12, -26 + bodyYOffset, 10, 10, 3);
+    ctx.roundRect(2, -26 + bodyYOffset, 10, 10, 3);
+    ctx.fill();
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Zapatillas de deporte naranjas y blancas
+    ctx.fillStyle = cOrange;
+    ctx.fillRect(-13, -12 + bodyYOffset, 11, 12);
+    ctx.fillRect(2, -12 + bodyYOffset, 11, 12);
+    ctx.fillStyle = cWhite;
+    ctx.fillRect(-13, -4 + bodyYOffset, 11, 4);
+    ctx.fillRect(2, -4 + bodyYOffset, 11, 4);
+
+    // 3. TORSO (Camiseta Karasuno N° 10)
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.ellipse(0, -74 + bodyYOffset, 14 * waveScale, 22, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cuello y franjas naranjas/blancas del uniforme
+    ctx.fillStyle = cOrange;
+    ctx.beginPath();
+    ctx.moveTo(-8, -94 + bodyYOffset);
+    ctx.lineTo(8, -94 + bodyYOffset);
+    ctx.lineTo(5, -84 + bodyYOffset);
+    ctx.lineTo(-5, -84 + bodyYOffset);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = cWhite;
+    ctx.fillRect(-2, -93 + bodyYOffset, 4, 8);
+
+    // Número "10" en el pecho
+    ctx.fillStyle = cWhite;
+    ctx.font = "bold 13px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("10", 0, -70 + bodyYOffset);
+
+    // 4. CABEZA Y CABELLO NARANJA SPKY
+    // Rostro
+    ctx.fillStyle = cSkin;
+    ctx.beginPath();
+    ctx.arc(0, headY, 11, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ojos ámbar/dorados muy expresivos
+    ctx.fillStyle = cWhite;
+    ctx.beginPath();
+    ctx.ellipse(-4, headY - 1, 3.5, 4, 0, 0, Math.PI * 2);
+    ctx.ellipse(4, headY - 1, 3.5, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = cDarkOrange;
+    ctx.beginPath();
+    ctx.arc(-3.5, headY - 1, 2, 0, Math.PI * 2);
+    ctx.arc(4.5, headY - 1, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Sonrisa / Expresión decidida
+    ctx.strokeStyle = "#9a3412";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(0, headY + 4, 4, 0.1, Math.PI - 0.1);
+    ctx.stroke();
+
+    // CABELLO NARANJA DESPEINADO / SPKY ICONIC ANIME DE HINATI (HINATA SHOYO)
+    // Sombra base del cabello
+    ctx.fillStyle = "#c2410c"; // Naranja oscuro profundo
+    ctx.beginPath();
+    ctx.arc(0, headY - 4, 15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Mechones puntiagudos principales (Spikes dinámicos voladores hacia afuera)
+    const hairLocks = [
+      // {tipX, tipY, base1X, base1Y, base2X, base2Y}
+      { tx: -20, ty: headY - 4, b1x: -12, b1y: headY + 2, b2x: -10, b2y: headY - 10 },
+      { tx: -22, ty: headY - 12, b1x: -12, b1y: headY - 2, b2x: -8, b2y: headY - 14 },
+      { tx: -18, ty: headY - 22, b1x: -10, b1y: headY - 10, b2x: -4, b2y: headY - 16 },
+      { tx: -10, ty: headY - 27, b1x: -8, b1y: headY - 14, b2x: 0, b2y: headY - 17 },
+      { tx: 0, ty: headY - 30, b1x: -5, b1y: headY - 15, b2x: 5, b2y: headY - 15 },
+      { tx: 10, ty: headY - 27, b1x: 0, b1y: headY - 17, b2x: 8, b2y: headY - 14 },
+      { tx: 18, ty: headY - 22, b1x: 4, b1y: headY - 16, b2x: 10, b2y: headY - 10 },
+      { tx: 22, ty: headY - 12, b1x: 8, b1y: headY - 14, b2x: 12, b2y: headY - 2 },
+      { tx: 20, ty: headY - 4, b1x: 10, b1y: headY - 10, b2x: 12, b2y: headY + 2 },
+    ];
+
+    // Capa de mechones base
+    ctx.fillStyle = cOrange;
+    ctx.strokeStyle = cDarkOrange;
+    ctx.lineWidth = 1.2;
+
+    hairLocks.forEach(lock => {
+      ctx.beginPath();
+      ctx.moveTo(lock.b1x, lock.b1y);
+      ctx.quadraticCurveTo((lock.b1x + lock.tx) / 2 - 2, (lock.b1y + lock.ty) / 2, lock.tx, lock.ty);
+      ctx.quadraticCurveTo((lock.b2x + lock.tx) / 2 + 2, (lock.b2y + lock.ty) / 2, lock.b2x, lock.b2y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    });
+
+    // Mechones frontales del flequillo salvaje sobre la frente
+    const bangs = [
+      { tx: -11, ty: headY - 4, b1x: -13, b1y: headY - 10, b2x: -7, b2y: headY - 10 },
+      { tx: -5, ty: headY - 1, b1x: -8, b1y: headY - 11, b2x: -2, b2y: headY - 11 },
+      { tx: 1, ty: headY - 3, b1x: -3, b1y: headY - 12, b2x: 4, b2y: headY - 11 },
+      { tx: 6, ty: headY - 1, b1x: 2, b1y: headY - 11, b2x: 9, b2y: headY - 10 },
+      { tx: 11, ty: headY - 4, b1x: 7, b1y: headY - 10, b2x: 12, b2y: headY - 8 },
+    ];
+
+    ctx.fillStyle = cOrange;
+    bangs.forEach(b => {
+      ctx.beginPath();
+      ctx.moveTo(b.b1x, b.b1y);
+      ctx.lineTo(b.tx, b.ty);
+      ctx.lineTo(b.b2x, b.b2y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    });
+
+    // Brillos dorados / amarillos en las puntas superpuestas (Highlight de Anime)
+    ctx.fillStyle = "#facc15";
+    ctx.beginPath();
+    ctx.arc(-10, headY - 25, 2.5, 0, Math.PI * 2);
+    ctx.arc(0, headY - 27, 3, 0, Math.PI * 2);
+    ctx.arc(10, headY - 25, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 5. ATAQUE CON BALÓN DE VOLEY Y EXPLOSIÓN DE REMATE
+    if (isAttacking) {
+      const reach = 22 + this.punchStretch * 1.1;
+
+      // Brazo alzándose para el remate
+      ctx.fillStyle = cSkin;
+      ctx.beginPath();
+      ctx.ellipse(reach * 0.5, -82 + bodyYOffset, reach * 0.45, 4.5, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Manga de uniforme
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.arc(8, -85 + bodyYOffset, 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Mano
+      ctx.fillStyle = cSkin;
+      ctx.beginPath();
+      ctx.arc(reach, -82 + bodyYOffset, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // BALÓN DE VÓLEY (Tricolor Naranja/Azul/Blanco) Y EFECTO DE REMATE SÓNICO
+      ctx.save();
+      ctx.translate(reach + 15, -85 + bodyYOffset);
+
+      // Sombra y resplandor de energía de remate
+      ctx.shadowColor = "#f97316";
+      ctx.shadowBlur = 22;
+
+      // Balón
+      const ballR = 12;
+      ctx.fillStyle = cWhite;
+      ctx.beginPath();
+      ctx.arc(0, 0, ballR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Franjas azulo-naranjas del balón
+      ctx.strokeStyle = "#0284c7";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, ballR - 2, 0.2, Math.PI * 0.8);
+      ctx.stroke();
+
+      ctx.strokeStyle = cOrange;
+      ctx.beginPath();
+      ctx.arc(0, 0, ballR - 2, Math.PI * 1.1, Math.PI * 1.8);
+      ctx.stroke();
+
+      // Ráfagas de viento y estela de remate sónico
+      if (this.state === FighterState.HITTING_SPECIAL) {
+        ctx.strokeStyle = "#ffed4a";
+        ctx.lineWidth = 3;
+        for (let i = 0; i < 6; i++) {
+          const angle = (i * Math.PI) / 3;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(angle) * 15, Math.sin(angle) * 15);
+          ctx.lineTo(Math.cos(angle) * 45, Math.sin(angle) * 45);
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    } else {
+      // Brazo en reposo / preparado
+      ctx.fillStyle = cSkin;
+      ctx.beginPath();
+      ctx.ellipse(12, -74 + bodyYOffset, 4, 12, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cBlack;
+      ctx.beginPath();
+      ctx.arc(10, -82 + bodyYOffset, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  /**
+   * Renderiza a Shenlon (El Dragón Sagrado de las Esferas del Deseo)
+   */
+  private drawShenron(ctx: CanvasRenderingContext2D, bodyYOffset: number, waveScale: number) {
+    const cGreen = "#10b981"; // Esmeralda Shenron
+    const cDarkGreen = "#047857"; // Sombra de escamas
+    const cBelly = "#fef08a"; // Placas del vientre doradas
+    const cRedEye = "#ef4444"; // Ojos rojos brillantes
+    const cHorn = "#eab308"; // Cuernos dorados de dragón oriental
+    const cClaw = "#f8fafc"; // Garras afiladas blancas
+
+    const isAttacking = this.state === FighterState.HITTING_FAST || this.state === FighterState.HITTING_KICK || this.state === FighterState.HITTING_SPECIAL;
+    const time = this.tick * 0.08;
+
+    // 1. CUERPO DE SERPIENTE DRAGÓN ENORME COLOSAL EN MÚLTIPLES BUCLES Y ONDULACIONES (SHENLON GIGANTE SAGRADO)
+    const centerY = -75 + bodyYOffset;
+
+    ctx.save();
+    
+    // Cola del dragón en el extremo posterior lejano (X = -180)
+    const tailX = -180;
+    const tailY = centerY + Math.sin(time + 3.5) * 28;
+    
+    // Fuego / mechón de pelo dorado mágico al final de la cola
+    ctx.fillStyle = "#eab308";
+    ctx.shadowColor = "#eab308";
+    ctx.shadowBlur = 15;
+    ctx.beginPath();
+    ctx.arc(tailX - 10, tailY, 12, 0, Math.PI * 2);
+    ctx.arc(tailX - 20, tailY - 6, 8, 0, Math.PI * 2);
+    ctx.arc(tailX - 18, tailY + 8, 8, 0, Math.PI * 2);
+    ctx.arc(tailX - 26, tailY, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    // Escamas dorsales (36 Púas verdes oscuras a lo largo del cuerpo colosal)
+    ctx.fillStyle = cDarkGreen;
+    for (let i = 0; i < 36; i++) {
+      const tParam = i / 35;
+      const px = -175 + i * 5.8;
+      const py = centerY + Math.sin(time + i * 0.35) * 26 - 13;
+      ctx.beginPath();
+      ctx.moveTo(px - 4, py);
+      ctx.lineTo(px, py - 14);
+      ctx.lineTo(px + 4, py);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Cuerpo verde principal serpentino ultra largo de 4 bucles gigantestos
+    ctx.strokeStyle = cGreen;
+    ctx.lineWidth = 30 * waveScale;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    ctx.beginPath();
+    ctx.moveTo(tailX, tailY);
+    ctx.bezierCurveTo(
+      -150, centerY - 55 + Math.cos(time) * 20,
+      -120, centerY + 45 + Math.sin(time + 0.8) * 20,
+      -90, centerY - 35 + Math.cos(time + 1.6) * 16
+    );
+    ctx.bezierCurveTo(
+      -60, centerY + 40 + Math.sin(time + 2.2) * 16,
+      -30, centerY - 35 + Math.cos(time + 2.8) * 14,
+      0, centerY + 30 + Math.sin(time + 3.4) * 12
+    );
+    ctx.bezierCurveTo(
+      15, centerY - 25 + Math.cos(time + 4.0) * 10,
+      25, centerY + 15 + Math.sin(time + 4.5) * 8,
+      32, centerY - 10 + Math.sin(time + 5.0) * 6
+    );
+    ctx.stroke();
+
+    // Vientre dorado/crema con anillos de escamas a lo largo de todo el cuerpo colosal
+    ctx.strokeStyle = cBelly;
+    ctx.lineWidth = 16 * waveScale;
+    ctx.beginPath();
+    ctx.moveTo(tailX + 4, tailY + 4);
+    ctx.bezierCurveTo(
+      -146, centerY - 51 + Math.cos(time) * 20,
+      -116, centerY + 49 + Math.sin(time + 0.8) * 20,
+      -86, centerY - 31 + Math.cos(time + 1.6) * 16
+    );
+    ctx.bezierCurveTo(
+      -56, centerY + 44 + Math.sin(time + 2.2) * 16,
+      -26, centerY - 31 + Math.cos(time + 2.8) * 14,
+      4, centerY + 34 + Math.sin(time + 3.4) * 12
+    );
+    ctx.bezierCurveTo(
+      19, centerY - 21 + Math.cos(time + 4.0) * 10,
+      28, centerY + 19 + Math.sin(time + 4.5) * 8,
+      30, centerY - 6 + Math.sin(time + 5.0) * 6
+    );
+    ctx.stroke();
+
+    // Rayas de articulación del vientre (Más de 30 anillos a lo largo del cuerpo)
+    ctx.strokeStyle = "#ca8a04";
+    ctx.lineWidth = 2.0;
+    for (let i = -170; i <= 28; i += 7) {
+      const vx = i;
+      const vy = centerY + Math.sin(time + i * 0.06) * 22 + 3;
+      ctx.beginPath();
+      ctx.moveTo(vx - 5, vy - 5);
+      ctx.lineTo(vx + 5, vy + 5);
+      ctx.stroke();
+    }
+
+    // 2. MÚLTIPLES PARES DE BRAZOS Y GARRAS DE DRAGÓN SAGRADO AL RECORRER EL CUERPO
+    // Par de garras traseras lejanas (X = -130)
+    ctx.fillStyle = cGreen;
+    ctx.strokeStyle = cDarkGreen;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.ellipse(-130, centerY + 20, 7, 18, -0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = cClaw;
+    for (let c = -1; c <= 1; c++) {
+      ctx.beginPath();
+      ctx.moveTo(-134 + c * 4, centerY + 32);
+      ctx.lineTo(-136 + c * 5, centerY + 39);
+      ctx.lineTo(-132 + c * 4, centerY + 34);
+      ctx.fill();
+    }
+
+    // Par de garras intermedias (X = -55)
+    ctx.fillStyle = cGreen;
+    ctx.beginPath();
+    ctx.ellipse(-55, centerY + 18, 7, 18, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = cClaw;
+    for (let c = -1; c <= 1; c++) {
+      ctx.beginPath();
+      ctx.moveTo(-59 + c * 4, centerY + 30);
+      ctx.lineTo(-61 + c * 5, centerY + 37);
+      ctx.lineTo(-57 + c * 4, centerY + 32);
+      ctx.fill();
+    }
+
+    // Par de garras delanteras (X = -20)
+    ctx.fillStyle = cGreen;
+    ctx.beginPath();
+    ctx.ellipse(-20, centerY + 12, 7, 18, -0.4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = cClaw;
+    for (let c = -1; c <= 1; c++) {
+      ctx.beginPath();
+      ctx.moveTo(-24 + c * 4, centerY + 25);
+      ctx.lineTo(-26 + c * 5, centerY + 32);
+      ctx.lineTo(-22 + c * 4, centerY + 27);
+      ctx.fill();
+    }
+
+    // 3. CABEZA MAGNÍFICA DE DRAGÓN DE JADE (SHENLON)
+    const headX = 28;
+    const headY = centerY - 18 + Math.sin(time * 1.2) * 4;
+
+    // Mandíbula y Hocico del Dragón
+    ctx.fillStyle = cGreen;
+    ctx.beginPath();
+    ctx.moveTo(headX - 10, headY - 12);
+    ctx.lineTo(headX + 22, headY - 6); // Hocico superior
+    ctx.lineTo(headX + 26, headY); // Punta de la nariz
+    ctx.lineTo(headX + 18, headY + 8); // Labio superior
+    ctx.lineTo(headX + 22, headY + 14); // Mandíbula abierta
+    ctx.lineTo(headX - 6, headY + 12);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = cDarkGreen;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // Dientes / Colmillos sagrados
+    ctx.fillStyle = cClaw;
+    ctx.beginPath();
+    ctx.moveTo(headX + 12, headY - 4);
+    ctx.lineTo(headX + 14, headY + 3);
+    ctx.lineTo(headX + 16, headY - 4);
+    ctx.moveTo(headX + 16, headY + 10);
+    ctx.lineTo(headX + 18, headY + 4);
+    ctx.lineTo(headX + 20, headY + 10);
+    ctx.fill();
+
+    // Ojo Rojo de Fuego Dragón con pupila rasgada
+    ctx.fillStyle = cRedEye;
+    ctx.shadowColor = "#ef4444";
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.ellipse(headX + 4, headY - 5, 5, 4, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(headX + 4, headY - 8, 1.8, 6); // Pupila vertical de dragón
+
+    // Ceja de dragón verde muscular
+    ctx.fillStyle = cDarkGreen;
+    ctx.beginPath();
+    ctx.moveTo(headX - 2, headY - 11);
+    ctx.lineTo(headX + 10, headY - 9);
+    ctx.lineTo(headX + 8, headY - 6);
+    ctx.closePath();
+    ctx.fill();
+
+    // CUERNOS DORADOS RAMIFICADOS DE SHENLON (ANTLERS)
+    ctx.strokeStyle = cHorn;
+    ctx.fillStyle = cHorn;
+    ctx.lineWidth = 3.5;
+    ctx.lineCap = "round";
+
+    // Cuerno principal curvado
+    ctx.beginPath();
+    ctx.moveTo(headX - 4, headY - 12);
+    ctx.quadraticCurveTo(headX - 18, headY - 32, headX - 12, headY - 44);
+    ctx.stroke();
+
+    // Ramificación del cuerno
+    ctx.beginPath();
+    ctx.moveTo(headX - 12, headY - 26);
+    ctx.lineTo(headX - 2, headY - 36);
+    ctx.stroke();
+
+    // BIGOTES LARGOS Y SINUOSOS DE DRAGÓN (DRAGON WHISKERS)
+    ctx.strokeStyle = "#6ee7b7"; // Verde aguamarina luminoso
+    ctx.lineWidth = 2;
+    const wAnim = Math.sin(time * 2) * 8;
+
+    // Bigote superior
+    ctx.beginPath();
+    ctx.moveTo(headX + 22, headY + 2);
+    ctx.bezierCurveTo(headX + 38, headY - 5 + wAnim, headX + 42, headY + 15 - wAnim, headX + 58, headY + 5 + wAnim);
+    ctx.stroke();
+
+    // Bigote inferior
+    ctx.beginPath();
+    ctx.moveTo(headX + 20, headY + 6);
+    ctx.bezierCurveTo(headX + 34, headY + 18 - wAnim, headX + 45, headY + 28 + wAnim, headX + 54, headY + 22);
+    ctx.stroke();
+
+    // 4. ATAQUES PODEROSOS Y ATAQUE ESPECIAL "RAYO DIVINO DE LAS 7 ESFERAS"
+    if (isAttacking) {
+      const reach = 26 + this.punchStretch * 1.2;
+
+      // Garra delantera lanzándose al ataque
+      ctx.fillStyle = cGreen;
+      ctx.strokeStyle = cDarkGreen;
+      ctx.lineWidth = 2;
+
+      ctx.beginPath();
+      ctx.ellipse(headX + reach * 0.4, headY + 8, reach * 0.5, 6, 0.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Garras blancas afiladas desplegadas
+      ctx.fillStyle = cClaw;
+      for (let g = -1; g <= 1; g++) {
+        ctx.beginPath();
+        ctx.moveTo(headX + reach + g * 3, headY + 4);
+        ctx.lineTo(headX + reach + 14 + g * 2, headY + 8 + g * 5);
+        ctx.lineTo(headX + reach + g * 3, headY + 12);
+        ctx.fill();
+      }
+
+      // ATAQUE ESPECIAL: RÁFAGA CÓSMICA DE LAS 7 ESFERAS
+      if (this.state === FighterState.HITTING_SPECIAL) {
+        ctx.save();
+        ctx.translate(headX + reach + 18, headY + 4);
+
+        // Haz de energía esmeralda y fuego divino
+        ctx.shadowColor = "#10b981";
+        ctx.shadowBlur = 35;
+
+        const beamGrad = ctx.createLinearGradient(0, -35, 260, 35);
+        beamGrad.addColorStop(0, "#fef08a"); // Núcleo dorado del deseo
+        beamGrad.addColorStop(0.3, "#34d399"); // Verde esmeralda brillante
+        beamGrad.addColorStop(0.8, "#059669"); // Verde dragón profundo
+        beamGrad.addColorStop(1, "rgba(16, 185, 129, 0)");
+
+        ctx.fillStyle = beamGrad;
+        ctx.beginPath();
+        ctx.moveTo(0, -22);
+        ctx.lineTo(260, -50);
+        ctx.lineTo(280, 0);
+        ctx.lineTo(260, 50);
+        ctx.lineTo(0, 22);
+        ctx.closePath();
+        ctx.fill();
+
+        // Rayos de energía eléctrica dorados alrededor del aliento
+        ctx.strokeStyle = "#fef08a";
+        ctx.lineWidth = 3;
+        for (let r = 0; r < 5; r++) {
+          const rx = Math.random() * 220;
+          const ry = (Math.random() - 0.5) * 45;
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx + 15, ry + (Math.random() - 0.5) * 20);
+          ctx.lineTo(rx + 30, ry);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+    } else {
+      // Garra en posición de descanso / guardia mística
+      ctx.fillStyle = cGreen;
+      ctx.beginPath();
+      ctx.ellipse(headX + 2, headY + 12, 5, 11, 0.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = cClaw;
+      ctx.beginPath();
+      ctx.arc(headX + 4, headY + 20, 3, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  /**
+   * Renderiza a Spiderman (El Hombre Araña - Disparo de Redes y Traje Clásico)
+   */
+  private drawSpiderman(ctx: CanvasRenderingContext2D, bodyYOffset: number, waveScale: number) {
+    const cRed = "#dc2626";
+    const cDarkRed = "#991b1b";
+    const cBlue = "#1d4ed8";
+    const cDarkBlue = "#1e40af";
+    const cBlack = "#09090b";
+    const cWhite = "#ffffff";
+    const cWebLine = "rgba(15, 23, 42, 0.45)";
+
+    const headY = -106 + bodyYOffset;
+    const isAttacking = this.state === FighterState.HITTING_FAST || this.state === FighterState.HITTING_KICK || this.state === FighterState.HITTING_SPECIAL;
+
+    // 1. PIERNAS Y BOTAS
+    // Pantalones azules
+    ctx.fillStyle = cBlue;
+    ctx.fillRect(-13, -50 + bodyYOffset, 12, 28);
+    ctx.fillRect(1, -50 + bodyYOffset, 12, 28);
+
+    // Sombra interna azul oscuro
+    ctx.fillStyle = cDarkBlue;
+    ctx.fillRect(-13, -50 + bodyYOffset, 3, 28);
+    ctx.fillRect(10, -50 + bodyYOffset, 3, 28);
+
+    // Botas rojas
+    ctx.fillStyle = cRed;
+    ctx.fillRect(-13, -22 + bodyYOffset, 12, 22);
+    ctx.fillRect(1, -22 + bodyYOffset, 12, 22);
+
+    // Borde de suela de botas
+    ctx.fillStyle = cDarkRed;
+    ctx.fillRect(-13, -4 + bodyYOffset, 12, 4);
+    ctx.fillRect(1, -4 + bodyYOffset, 12, 4);
+
+    // 2. TORSO Y CINTURÓN
+    // Cinturón rojo
+    ctx.fillStyle = cRed;
+    ctx.fillRect(-13, -56 + bodyYOffset, 26, 7);
+
+    // Costados del torso azules
+    ctx.fillStyle = cBlue;
+    ctx.beginPath();
+    ctx.ellipse(-12, -75 + bodyYOffset, 5, 14, -0.15, 0, Math.PI * 2);
+    ctx.ellipse(12, -75 + bodyYOffset, 5, 14, 0.15, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Pecho y sección central roja
+    ctx.fillStyle = cRed;
+    ctx.beginPath();
+    ctx.ellipse(0, -76 + bodyYOffset, 11 * waveScale, 20, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Entramado de telaraña en el pecho
+    ctx.strokeStyle = cWebLine;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, -94 + bodyYOffset);
+    ctx.lineTo(0, -58 + bodyYOffset);
+    ctx.moveTo(-11, -76 + bodyYOffset);
+    ctx.lineTo(11, -76 + bodyYOffset);
+    ctx.stroke();
+
+    // EMBLEMA DE LA ARAÑA NEGRA EN EL PECHO
+    ctx.fillStyle = cBlack;
+    // Cuerpo y cabeza de la araña
+    ctx.beginPath();
+    ctx.arc(0, -78 + bodyYOffset, 2.8, 0, Math.PI * 2);
+    ctx.arc(0, -73 + bodyYOffset, 3.8, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Patas de la araña (8 patas extendidas)
+    ctx.strokeStyle = cBlack;
+    ctx.lineWidth = 1.2;
+    // Patas superiores
+    ctx.beginPath();
+    ctx.moveTo(0, -78 + bodyYOffset);
+    ctx.lineTo(-7, -84 + bodyYOffset);
+    ctx.lineTo(-10, -88 + bodyYOffset);
+    ctx.moveTo(0, -78 + bodyYOffset);
+    ctx.lineTo(7, -84 + bodyYOffset);
+    ctx.lineTo(10, -88 + bodyYOffset);
+    // Patas medias superiores
+    ctx.moveTo(0, -77 + bodyYOffset);
+    ctx.lineTo(-8, -80 + bodyYOffset);
+    ctx.lineTo(-11, -82 + bodyYOffset);
+    ctx.moveTo(0, -77 + bodyYOffset);
+    ctx.lineTo(8, -80 + bodyYOffset);
+    ctx.lineTo(11, -82 + bodyYOffset);
+    // Patas medias inferiores
+    ctx.moveTo(0, -74 + bodyYOffset);
+    ctx.lineTo(-8, -71 + bodyYOffset);
+    ctx.lineTo(-11, -67 + bodyYOffset);
+    ctx.moveTo(0, -74 + bodyYOffset);
+    ctx.lineTo(8, -71 + bodyYOffset);
+    ctx.lineTo(11, -67 + bodyYOffset);
+    // Patas inferiores
+    ctx.moveTo(0, -73 + bodyYOffset);
+    ctx.lineTo(-6, -68 + bodyYOffset);
+    ctx.lineTo(-8, -62 + bodyYOffset);
+    ctx.moveTo(0, -73 + bodyYOffset);
+    ctx.lineTo(6, -68 + bodyYOffset);
+    ctx.lineTo(8, -62 + bodyYOffset);
+    ctx.stroke();
+
+    // 3. CABEZA Y MÁSCARA ROJA CON OJOS BLANCOS GRANDES
+    // Máscara roja
+    ctx.fillStyle = cRed;
+    ctx.beginPath();
+    ctx.arc(0, headY, 13, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Líneas de telaraña en la máscara
+    ctx.strokeStyle = cWebLine;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(0, headY, 6, 0, Math.PI * 2);
+    ctx.arc(0, headY, 11, 0, Math.PI * 2);
+    ctx.moveTo(0, headY - 13); ctx.lineTo(0, headY + 13);
+    ctx.moveTo(-13, headY); ctx.lineTo(13, headY);
+    ctx.stroke();
+
+    // OJOS GRANDES REFLECTANTES DE SPIDERMAN (Borde negro grueso + interior blanco)
+    // Ojo izquierdo
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.moveTo(-11, headY - 6);
+    ctx.quadraticCurveTo(-3, headY - 7, -2, headY);
+    ctx.quadraticCurveTo(-6, headY + 5, -11, headY + 1);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = cWhite;
+    ctx.beginPath();
+    ctx.moveTo(-10, headY - 5);
+    ctx.quadraticCurveTo(-4, headY - 6, -3, headY);
+    ctx.quadraticCurveTo(-6, headY + 4, -10, headY + 1);
+    ctx.closePath();
+    ctx.fill();
+
+    // Ojo derecho
+    ctx.fillStyle = cBlack;
+    ctx.beginPath();
+    ctx.moveTo(11, headY - 6);
+    ctx.quadraticCurveTo(3, headY - 7, 2, headY);
+    ctx.quadraticCurveTo(6, headY + 5, 11, headY + 1);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = cWhite;
+    ctx.beginPath();
+    ctx.moveTo(10, headY - 5);
+    ctx.quadraticCurveTo(4, headY - 6, 3, headY);
+    ctx.quadraticCurveTo(6, headY + 4, 10, headY + 1);
+    ctx.closePath();
+    ctx.fill();
+
+    // 4. BRAZOS Y DISPARO DE TELARAÑA
+    if (isAttacking) {
+      const reach = 22 + this.punchStretch * 1.1;
+
+      // Brazo extendido en pose de disparo de telaraña ("THWIP")
+      ctx.fillStyle = cRed;
+      ctx.beginPath();
+      ctx.ellipse(reach * 0.5, -82 + bodyYOffset, reach * 0.45, 5, -0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Hombro
+      ctx.fillStyle = cRed;
+      ctx.beginPath();
+      ctx.arc(8, -85 + bodyYOffset, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Mano con postura Thwip (Dedos medio y anular flexionados, índice y meñique extendidos)
+      ctx.fillStyle = cRed;
+      ctx.beginPath();
+      ctx.arc(reach, -82 + bodyYOffset, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // PROYECTIL / RED DE TELARAÑA BLANCA
+      ctx.save();
+      ctx.translate(reach + 12, -82 + bodyYOffset);
+
+      ctx.shadowColor = "#ffffff";
+      ctx.shadowBlur = 18;
+
+      // Hilo central de telaraña
+      ctx.strokeStyle = cWhite;
+      ctx.lineWidth = 3.5;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(220, 0);
+      ctx.stroke();
+
+      // Red expansiva de telaraña en el ataque
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+      ctx.lineWidth = 2;
+
+      const webR = this.state === FighterState.HITTING_SPECIAL ? 65 : 35;
+      const webDist = this.state === FighterState.HITTING_SPECIAL ? 180 : 100;
+
+      // Anillos céntricos de la red de araña
+      for (let r = 10; r <= webR; r += 12) {
+        ctx.beginPath();
+        ctx.arc(webDist, 0, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Radios de la red
+      for (let a = 0; a < 8; a++) {
+        const rad = (a * Math.PI) / 4;
+        ctx.beginPath();
+        ctx.moveTo(webDist, 0);
+        ctx.lineTo(webDist + Math.cos(rad) * webR, Math.sin(rad) * webR);
+        ctx.stroke();
+      }
+
+      // En ataque especial: Araña gigante brillante de energía de telaraña
+      if (this.state === FighterState.HITTING_SPECIAL) {
+        ctx.fillStyle = cWhite;
+        ctx.beginPath();
+        ctx.arc(webDist, 0, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 3;
+        for (let p = 0; p < 8; p++) {
+          const pa = (p * Math.PI) / 4;
+          ctx.beginPath();
+          ctx.moveTo(webDist, 0);
+          ctx.lineTo(webDist + Math.cos(pa) * 35, Math.sin(pa) * 35);
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    } else {
+      // Brazos en guardia arácnida
+      ctx.fillStyle = cBlue;
+      ctx.beginPath();
+      ctx.ellipse(-10, -78 + bodyYOffset, 4.5, 12, -0.2, 0, Math.PI * 2);
+      ctx.ellipse(10, -78 + bodyYOffset, 4.5, 12, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Guantes rojos
+      ctx.fillStyle = cRed;
+      ctx.beginPath();
+      ctx.arc(-11, -68 + bodyYOffset, 5, 0, Math.PI * 2);
+      ctx.arc(11, -68 + bodyYOffset, 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  /**
+   * Renderiza a Jonesy (Agente de Fortnite - Traje Clásico por Defecto)
+   */
+  private drawJonesy(ctx: CanvasRenderingContext2D, bodyYOffset: number, waveScale: number) {
+    const cSkin = "#fcd34d";
+    const cBlond = "#fef08a";
+    const cBlondDark = "#ca8a04";
+    const cVest = "#15803d"; // Chaleco táctico verde oliva
+    const cVestDark = "#166534";
+    const cShirt = "#374151"; // Camiseta táctica gris oscura
+    const cArmband = "#facc15"; // Banda amarilla icónica en el brazo
+    const cPants = "#854d0e"; // Pantalón cargo kaki táctico
+    const cBoots = "#451a03"; // Botas militares marrón oscuro
+    const cPickaxeHandle = "#78350f";
+    const cPickaxeHead = "#cbd5e1";
+    const cPickaxeEdge = "#0ea5e9"; // Brillo azul de recolección
+
+    const headY = -108 + bodyYOffset;
+    const isAttacking = this.state === FighterState.HITTING_FAST || this.state === FighterState.HITTING_KICK || this.state === FighterState.HITTING_SPECIAL;
+
+    // 1. PIERNAS Y BOTAS
+    // Pantalones cargo kaki tácticos
+    ctx.fillStyle = cPants;
+    ctx.fillRect(-13, -50 + bodyYOffset, 12, 28);
+    ctx.fillRect(1, -50 + bodyYOffset, 12, 28);
+
+    // Bolsillos cargo en los lados
+    ctx.fillStyle = "#713f12";
+    ctx.fillRect(-15, -42 + bodyYOffset, 4, 12);
+    ctx.fillRect(11, -42 + bodyYOffset, 4, 12);
+
+    // Botas militares tácticas de cuero
+    ctx.fillStyle = cBoots;
+    ctx.fillRect(-13, -22 + bodyYOffset, 12, 22);
+    ctx.fillRect(1, -22 + bodyYOffset, 12, 22);
+
+    // Cordones y broches de acero
+    ctx.fillStyle = "#cbd5e1";
+    ctx.fillRect(-12, -16 + bodyYOffset, 10, 2);
+    ctx.fillRect(-12, -10 + bodyYOffset, 10, 2);
+    ctx.fillRect(2, -16 + bodyYOffset, 10, 2);
+    ctx.fillRect(2, -10 + bodyYOffset, 10, 2);
+
+    // 2. TORSO Y CHALECO TÁCTICO MILITAR
+    // Camiseta base
+    ctx.fillStyle = cShirt;
+    ctx.fillRect(-12, -88 + bodyYOffset, 24, 38);
+
+    // Chaleco militar verde oliva
+    ctx.fillStyle = cVest;
+    ctx.beginPath();
+    ctx.roundRect(-13, -88 + bodyYOffset, 26 * waveScale, 34, 4);
+    ctx.fill();
+
+    // Sombra del chaleco
+    ctx.fillStyle = cVestDark;
+    ctx.fillRect(-13, -88 + bodyYOffset, 5, 34);
+
+    // Correas de los hombros y correas tácticas negras
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(-11, -88 + bodyYOffset, 5, 34);
+    ctx.fillRect(6, -88 + bodyYOffset, 5, 34);
+    ctx.fillRect(-13, -64 + bodyYOffset, 26, 5); // Cinturón militar
+
+    // Hebilla dorada del cinturón
+    ctx.fillStyle = "#eab308";
+    ctx.fillRect(-4, -65 + bodyYOffset, 8, 7);
+
+    // Placas de identificación / Chapa militar (Dog Tags) colgando
+    ctx.strokeStyle = "#cbd5e1";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.arc(0, -84 + bodyYOffset, 6, 0, Math.PI);
+    ctx.stroke();
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillRect(-2, -78 + bodyYOffset, 4, 6);
+
+    // 3. BRAZOS Y BANDA AMARILLA MÁSICA DE FORTNITE
+    // Brazo izquierdo (piel)
+    ctx.fillStyle = cSkin;
+    ctx.beginPath();
+    ctx.ellipse(-14, -75 + bodyYOffset, 5, 12, 0.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Brazo derecho (piel + Banda Amarilla de Fortnite)
+    ctx.fillStyle = cSkin;
+    ctx.beginPath();
+    ctx.ellipse(14, -75 + bodyYOffset, 5, 12, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Banda amarilla icónica en el bíceps derecho
+    ctx.fillStyle = cArmband;
+    ctx.fillRect(10, -80 + bodyYOffset, 8, 6);
+
+    // 4. CABEZA, CARA Y CABELLO RUBIO DE JONESY
+    // Cabeza de piel
+    ctx.fillStyle = cSkin;
+    ctx.beginPath();
+    ctx.arc(0, headY, 12, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ojos azules amistosos
+    ctx.fillStyle = "#0284c7";
+    ctx.beginPath();
+    ctx.arc(-4, headY - 1, 2, 0, Math.PI * 2);
+    ctx.arc(4, headY - 1, 2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Cejas rubias
+    ctx.fillStyle = cBlondDark;
+    ctx.fillRect(-6, headY - 5, 4, 1.5);
+    ctx.fillRect(2, headY - 5, 4, 1.5);
+
+    // Sonrisa confiada de Jonesy
+    ctx.strokeStyle = "#b45309";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(0, headY + 3, 4, 0.1, Math.PI - 0.1);
+    ctx.stroke();
+
+    // CABELLO RUBIO ENCONADO EN PUNTAS (Spiky Blonde Hair)
+    ctx.fillStyle = cBlond;
+    ctx.beginPath();
+    ctx.moveTo(-12, headY - 4);
+    ctx.lineTo(-14, headY - 14);
+    ctx.lineTo(-8, headY - 11);
+    ctx.lineTo(-6, headY - 20); // Punta frontal alta
+    ctx.lineTo(0, headY - 13);
+    ctx.lineTo(4, headY - 21); // Segunda punta alta
+    ctx.lineTo(8, headY - 12);
+    ctx.lineTo(13, headY - 15);
+    ctx.lineTo(12, headY - 2);
+    ctx.closePath();
+    ctx.fill();
+
+    // Sombra del pelo
+    ctx.fillStyle = cBlondDark;
+    ctx.beginPath();
+    ctx.moveTo(-11, headY - 5);
+    ctx.lineTo(-6, headY - 11);
+    ctx.lineTo(0, headY - 8);
+    ctx.lineTo(5, headY - 11);
+    ctx.lineTo(10, headY - 4);
+    ctx.closePath();
+    ctx.fill();
+
+    // 5. ATAQUES: PICO CLÁSICO, ESCOPETA PUMP Y CONSTRUCCIÓN DE RAMPA
+    if (isAttacking) {
+      const reach = 24 + this.punchStretch * 1.1;
+
+      if (this.state === FighterState.HITTING_FAST) {
+        // ATAQUE 1: SWING CON EL PICO DE FORTNITE
+        ctx.save();
+        ctx.translate(reach * 0.7, -85 + bodyYOffset);
+
+        // Mango de madera del pico
+        ctx.strokeStyle = cPickaxeHandle;
+        ctx.lineWidth = 5;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-15, 20);
+        ctx.lineTo(25, -25);
+        ctx.stroke();
+
+        // Cabeza de metal del pico
+        ctx.fillStyle = cPickaxeHead;
+        ctx.beginPath();
+        ctx.moveTo(15, -35);
+        ctx.quadraticCurveTo(25, -25, 38, -15);
+        ctx.lineTo(28, -12);
+        ctx.quadraticCurveTo(22, -22, 12, -25);
+        ctx.closePath();
+        ctx.fill();
+
+        // Brillo azul cian de impacto de material Fortnite
+        ctx.fillStyle = cPickaxeEdge;
+        ctx.shadowColor = "#38bdf8";
+        ctx.shadowBlur = 15;
+        ctx.beginPath();
+        ctx.arc(36, -16, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      } else if (this.state === FighterState.HITTING_KICK) {
+        // ATAQUE 2: DISPARO DE ESCOPETA CORREDERA (PUMP SHOTGUN)
+        ctx.save();
+        ctx.translate(reach * 0.6, -82 + bodyYOffset);
+
+        // Escopeta negra/metálica
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(-5, -6, 45, 8);
+        ctx.fillStyle = cPickaxeHandle; // Culata de madera
+        ctx.fillRect(-15, -4, 12, 6);
+
+        // Muzzle Flash / Fogonazo amarillo brillante de la Pump Shotgun
+        ctx.fillStyle = "#fef08a";
+        ctx.shadowColor = "#eab308";
+        ctx.shadowBlur = 20;
+        ctx.beginPath();
+        ctx.moveTo(40, -12);
+        ctx.lineTo(75, -22);
+        ctx.lineTo(65, -2);
+        ctx.lineTo(85, 0);
+        ctx.lineTo(65, 4);
+        ctx.lineTo(75, 22);
+        ctx.lineTo(40, 10);
+        ctx.closePath();
+        ctx.fill();
+
+        // Perdigones dorados saliendo
+        ctx.fillStyle = "#f59e0b";
+        for (let b = 0; b < 6; b++) {
+          ctx.beginPath();
+          ctx.arc(80 + b * 12, (Math.random() - 0.5) * 22, 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      } else if (this.state === FighterState.HITTING_SPECIAL) {
+        // ATAQUE ESPECIAL: CONSTRUCCIÓN DE RAMPA DE FORTNITE + FUSIL AR + BOMBA BOOGIE DISCO
+        ctx.save();
+        ctx.translate(reach + 10, -90 + bodyYOffset);
+
+        // RAMPA DE MADERA DE FORTNITE CONSTRUIDA EN EL AIRE
+        ctx.fillStyle = "rgba(217, 119, 6, 0.85)";
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 3;
+        ctx.shadowColor = "#f59e0b";
+        ctx.shadowBlur = 15;
+
+        ctx.beginPath();
+        ctx.moveTo(0, 40);
+        ctx.lineTo(120, -50);
+        ctx.lineTo(140, -40);
+        ctx.lineTo(20, 50);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Rayas de tablones de madera de la rampa
+        ctx.strokeStyle = "#78350f";
+        ctx.lineWidth = 2;
+        for (let w = 20; w <= 100; w += 20) {
+          ctx.beginPath();
+          ctx.moveTo(w, 40 - w * 0.75);
+          ctx.lineTo(w + 20, 50 - w * 0.75);
+          ctx.stroke();
+        }
+
+        // BOMBA BOOGIE (BOOGIE BOMB) girando y lanzando destellos disco
+        const boogieX = 160;
+        const boogieY = -60;
+
+        ctx.fillStyle = "#ec4899";
+        ctx.shadowColor = "#f43f5e";
+        ctx.shadowBlur = 25;
+        ctx.beginPath();
+        ctx.arc(boogieX, boogieY, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Espejos de bola de discoteca en la Boogie Bomb
+        ctx.fillStyle = "#ffffff";
+        for (let m = 0; m < 6; m++) {
+          const ma = (m * Math.PI) / 3 + this.tick * 0.2;
+          ctx.fillRect(boogieX + Math.cos(ma) * 8, boogieY + Math.sin(ma) * 8, 3, 3);
+        }
+
+        // Rayos de luz disco multicolores
+        const colors = ["#ef4444", "#3b82f6", "#10b981", "#eab308", "#a855f7"];
+        for (let d = 0; d < 8; d++) {
+          const da = (d * Math.PI) / 4 + this.tick * 0.1;
+          ctx.strokeStyle = colors[d % colors.length];
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(boogieX, boogieY);
+          ctx.lineTo(boogieX + Math.cos(da) * 60, boogieY + Math.sin(da) * 60);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+    } else {
+      // Posición normal: Sosteniendo el pico en la mano
+      ctx.save();
+      ctx.translate(14, -75 + bodyYOffset);
+
+      ctx.strokeStyle = cPickaxeHandle;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-5, 12);
+      ctx.lineTo(12, -18);
+      ctx.stroke();
+
+      ctx.fillStyle = cPickaxeHead;
+      ctx.beginPath();
+      ctx.moveTo(6, -24);
+      ctx.quadraticCurveTo(14, -18, 20, -10);
+      ctx.lineTo(14, -8);
+      ctx.quadraticCurveTo(10, -14, 4, -18);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
+    }
+  }
 }
+
 

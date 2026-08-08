@@ -31,25 +31,35 @@ import { sounds } from "./utils/sound";
 import { ChatWidget } from "./components/ChatWidget";
 
 export const ALL_CHARACTERS = [
-  { id: "LUFFY" as const, name: "Lufy", title: "Sombrero de paja imitación", borderClass: "border-red-400/90 shadow-[0_0_12px_rgba(239,68,68,0.2)]", activeClass: "bg-red-500/15 text-red-400 border-red-500", stats: { vel: "8", pwr: "8", hak: "8" } },
-  { id: "ZORO" as const, name: "Soro", title: "Espadachín sin mapa", borderClass: "border-[#2ecc71]/90 shadow-[0_0_12px_rgba(46,204,113,0.2)]", activeClass: "bg-[#2ecc71]/15 text-[#2ecc71] border-emerald-500", stats: { vel: "8", pwr: "9", hak: "9" } },
-  { id: "SANJI" as const, name: "Sanyi", title: "Cocinero calentón", borderClass: "border-amber-500/90 shadow-[0_0_12px_rgba(245,158,11,0.2)]", activeClass: "bg-amber-500/15 text-amber-400 border-amber-500", stats: { vel: "9", pwr: "8", hak: "8" } },
-  { id: "CHOPPER" as const, name: "Choper", title: "Mascota médica", borderClass: "border-pink-400/90 shadow-[0_0_12px_rgba(244,63,94,0.2)]", activeClass: "bg-pink-500/15 text-pink-400 border-pink-400", stats: { vel: "8", pwr: "7", hak: "6" } },
-  { id: "NAMI" as const, name: "Namy", title: "La del clima falso", borderClass: "border-orange-400/90 shadow-[0_0_12px_rgba(251,146,60,0.2)]", activeClass: "bg-orange-500/15 text-orange-400 border-orange-500", stats: { vel: "8", pwr: "6", hak: "7" } },
-  { id: "USOPP" as const, name: "Usop", title: "Tirachinas de mentira", borderClass: "border-emerald-400/90 shadow-[0_0_12px_rgba(74,222,128,0.2)]", activeClass: "bg-emerald-500/15 text-emerald-400 border-emerald-500", stats: { vel: "7", pwr: "6", hak: "6" } },
-  { id: "ROBIN" as const, name: "Nico Rovin", title: "Arqueóloga lectora", borderClass: "border-fuchsia-400/90 shadow-[0_0_12px_rgba(232,121,249,0.2)]", activeClass: "bg-fuchsia-500/15 text-fuchsia-400 border-fuchsia-500", stats: { vel: "6", pwr: "8", hak: "7" } },
-  { id: "FRANKY" as const, name: "Franki", title: "Súper Cyborg parodia", borderClass: "border-cyan-400/90 shadow-[0_0_12px_rgba(34,211,238,0.2)]", activeClass: "bg-cyan-500/15 text-cyan-400 border-cyan-500", stats: { vel: "5", pwr: "9", hak: "7" } },
-  { id: "BROOK" as const, name: "Bruk", title: "Músico de ultratumba", borderClass: "border-purple-400/90 shadow-[0_0_12px_rgba(192,132,252,0.2)]", activeClass: "bg-purple-500/15 text-purple-400 border-purple-400", stats: { vel: "9", pwr: "7", hak: "7" } },
-  { id: "JINBE" as const, name: "Jimbe", title: "Karatista de agua dulce", borderClass: "border-blue-400/90 shadow-[0_0_12px_rgba(96,165,250,0.2)]", activeClass: "bg-blue-500/15 text-blue-400 border-blue-500", stats: { vel: "6", pwr: "9", hak: "8" } },
-  { id: "BUGGY" as const, name: "Bugi", title: "Fruta Cortada", borderClass: "border-sky-400/90 shadow-[0_0_12px_rgba(14,165,233,0.2)]", activeClass: "bg-sky-500/15 text-sky-400 border-sky-450", stats: { vel: "7", pwr: "7", hak: "4" } },
-  { id: "G4" as const, name: "Lufy G4", title: "Globo de rebote", borderClass: "border-[#ff3c69]/90 shadow-[0_0_12px_rgba(255,60,105,0.2)]", activeClass: "bg-[#ff1a40]/15 text-[#ff3c69] border-[#ff1a40]", stats: { vel: "7", pwr: "10", hak: "10" } },
-  { id: "G5" as const, name: "Lufy G5", title: "Dios del Sol reilón", borderClass: "border-[#ffe680]/90 shadow-[0_0_12px_rgba(255,230,128,0.2)]", activeClass: "bg-[#ffd700]/15 text-[#ffe680] border-[#ffa600]", stats: { vel: "10", pwr: "8", hak: "9" } },
-  { id: "DEKU" as const, name: "Decu", title: "Uno Para Todos Parodia", borderClass: "border-emerald-400/90 shadow-[0_0_12px_rgba(16,185,129,0.25)]", activeClass: "bg-emerald-500/15 text-emerald-400 border-emerald-500", stats: { vel: "9", pwr: "9", hak: "8" } },
-  { id: "GOKU" as const, name: "Gocu", title: "Falso Súper Rubio", borderClass: "border-amber-400/90 shadow-[0_0_12px_rgba(245,158,11,0.3)]", activeClass: "bg-amber-500/15 text-amber-450 border-amber-500", stats: { vel: "10", pwr: "10", hak: "10" } },
-  { id: "ASTA" as const, name: "Astar", title: "Cazador de magia rústico", borderClass: "border-zinc-400/90 shadow-[0_0_12px_rgba(113,113,122,0.25)]", activeClass: "bg-zinc-500/15 text-zinc-400 border-zinc-500", stats: { vel: "8", pwr: "9", hak: "8" } },
-  { id: "KORO" as const, name: "Koro-sesei", title: "Profesor de plastilina Mach 20", borderClass: "border-yellow-300/90 shadow-[0_0_12px_rgba(253,224,71,0.3)]", activeClass: "bg-yellow-500/15 text-yellow-400 border-yellow-400", stats: { vel: "10", pwr: "7", hak: "9" } },
-  { id: "ACE" as const, name: "Eiz", title: "Puño de carbón ardiente", borderClass: "border-orange-500 shadow-[0_0_12px_rgba(249,115,22,0.3)]", activeClass: "bg-orange-500/15 text-orange-400 border-orange-500", stats: { vel: "8", pwr: "9", hak: "8" } },
-  { id: "SHANKS" as const, name: "Sanks", title: "Emperador pelirrojo de imitación", borderClass: "border-rose-600 shadow-[0_0_12px_rgba(225,29,72,0.3)]", activeClass: "bg-rose-500/15 text-rose-400 border-rose-500", stats: { vel: "9", pwr: "10", hak: "10" } }
+  { id: "LUFFY" as const, name: "Luffi", title: "Capitán del Sombrero de Paja", borderClass: "border-red-400/90 shadow-[0_0_12px_rgba(239,68,68,0.2)]", activeClass: "bg-red-500/15 text-red-400 border-red-500", stats: { vel: "8", pwr: "8", hak: "8" } },
+  { id: "ZORO" as const, name: "Zori", title: "El Espadachín de Tres Espadas", borderClass: "border-[#2ecc71]/90 shadow-[0_0_12px_rgba(46,204,113,0.2)]", activeClass: "bg-[#2ecc71]/15 text-[#2ecc71] border-emerald-500", stats: { vel: "8", pwr: "9", hak: "9" } },
+  { id: "SANJI" as const, name: "Sangi", title: "Pierna Negra - El Cocinero Guerrero", borderClass: "border-amber-500/90 shadow-[0_0_12px_rgba(245,158,11,0.2)]", activeClass: "bg-amber-500/15 text-amber-400 border-amber-500", stats: { vel: "9", pwr: "8", hak: "8" } },
+  { id: "CHOPPER" as const, name: "Choper", title: "Médico Reno Guerrero", borderClass: "border-pink-400/90 shadow-[0_0_12px_rgba(244,63,94,0.2)]", activeClass: "bg-pink-500/15 text-pink-400 border-pink-400", stats: { vel: "8", pwr: "7", hak: "6" } },
+  { id: "NAMI" as const, name: "Namy", title: "La Ladrona del Clima", borderClass: "border-orange-400/90 shadow-[0_0_12px_rgba(251,146,60,0.2)]", activeClass: "bg-orange-500/15 text-orange-400 border-orange-500", stats: { vel: "8", pwr: "6", hak: "7" } },
+  { id: "USOPP" as const, name: "Usop", title: "El Gran Tirador de la Tripulación", borderClass: "border-emerald-400/90 shadow-[0_0_12px_rgba(74,222,128,0.2)]", activeClass: "bg-emerald-500/15 text-emerald-400 border-emerald-500", stats: { vel: "7", pwr: "6", hak: "6" } },
+  { id: "ROBIN" as const, name: "Nico Robim", title: "Arqueóloga de Mil Brazos", borderClass: "border-fuchsia-400/90 shadow-[0_0_12px_rgba(232,121,249,0.2)]", activeClass: "bg-fuchsia-500/15 text-fuchsia-400 border-fuchsia-500", stats: { vel: "6", pwr: "8", hak: "7" } },
+  { id: "FRANKY" as const, name: "Franki", title: "El Robot Cyborg de Hierro", borderClass: "border-cyan-400/90 shadow-[0_0_12px_rgba(34,211,238,0.2)]", activeClass: "bg-cyan-500/15 text-cyan-400 border-cyan-500", stats: { vel: "5", pwr: "9", hak: "7" } },
+  { id: "BROOK" as const, name: "Brok", title: "Músico Esqueleto de los Huesos", borderClass: "border-purple-400/90 shadow-[0_0_12px_rgba(192,132,252,0.2)]", activeClass: "bg-purple-500/15 text-purple-400 border-purple-400", stats: { vel: "9", pwr: "7", hak: "7" } },
+  { id: "JINBE" as const, name: "Jimbe", title: "Caballero Tiburón Karateca del Mar", borderClass: "border-blue-400/90 shadow-[0_0_12px_rgba(96,165,250,0.2)]", activeClass: "bg-blue-500/15 text-blue-400 border-blue-500", stats: { vel: "6", pwr: "9", hak: "8" } },
+  { id: "BUGGY" as const, name: "Bugy", title: "El Payaso Emperador del Caos", borderClass: "border-sky-400/90 shadow-[0_0_12px_rgba(14,165,233,0.2)]", activeClass: "bg-sky-500/15 text-sky-400 border-sky-450", stats: { vel: "7", pwr: "7", hak: "4" } },
+  { id: "G4" as const, name: "Luffi Gear 4", title: "Modo Gorila Rebotador", borderClass: "border-[#ff3c69]/90 shadow-[0_0_12px_rgba(255,60,105,0.2)]", activeClass: "bg-[#ff1a40]/15 text-[#ff3c69] border-[#ff1a40]", stats: { vel: "7", pwr: "10", hak: "10" } },
+  { id: "G5" as const, name: "Luffi Gear 5", title: "Dios del Sol de la Risa", borderClass: "border-[#ffe680]/90 shadow-[0_0_12px_rgba(255,230,128,0.2)]", activeClass: "bg-[#ffd700]/15 text-[#ffe680] border-[#ffa600]", stats: { vel: "10", pwr: "8", hak: "9" } },
+  { id: "DEKU" as const, name: "Deki", title: "Portador de los Nueve Poderes", borderClass: "border-emerald-400/90 shadow-[0_0_12px_rgba(16,185,129,0.25)]", activeClass: "bg-emerald-500/15 text-emerald-400 border-emerald-500", stats: { vel: "9", pwr: "9", hak: "8" } },
+  { id: "GOKU" as const, name: "Goki", title: "El Guerrero Saiyan Dorado", borderClass: "border-amber-400/90 shadow-[0_0_12px_rgba(245,158,11,0.3)]", activeClass: "bg-amber-500/15 text-amber-450 border-amber-500", stats: { vel: "10", pwr: "10", hak: "10" } },
+  { id: "ASTA" as const, name: "Astu", title: "Caballero Mágico de la Antimagia", borderClass: "border-zinc-400/90 shadow-[0_0_12px_rgba(113,113,122,0.25)]", activeClass: "bg-zinc-500/15 text-zinc-400 border-zinc-500", stats: { vel: "8", pwr: "9", hak: "8" } },
+  { id: "KORO" as const, name: "Koro-sensai", title: "Profesor Amarillo Mach 20", borderClass: "border-yellow-300/90 shadow-[0_0_12px_rgba(253,224,71,0.3)]", activeClass: "bg-yellow-500/15 text-yellow-400 border-yellow-400", stats: { vel: "10", pwr: "7", hak: "9" } },
+  { id: "ACE" as const, name: "Aci", title: "Comandante Puño de Fuego", borderClass: "border-orange-500 shadow-[0_0_12px_rgba(249,115,22,0.3)]", activeClass: "bg-orange-500/15 text-orange-400 border-orange-500", stats: { vel: "8", pwr: "9", hak: "8" } },
+  { id: "SHANKS" as const, name: "Shanki", title: "El Gran Emperador Pelirrojo", borderClass: "border-rose-600 shadow-[0_0_12px_rgba(225,29,72,0.3)]", activeClass: "bg-rose-500/15 text-rose-400 border-rose-500", stats: { vel: "9", pwr: "10", hak: "10" } },
+  { id: "VADER" as const, name: "Darth Vadr", title: "Señor Oscuro de la Fuerza", borderClass: "border-red-600 shadow-[0_0_12px_rgba(220,38,38,0.35)]", activeClass: "bg-red-950/20 text-red-500 border-red-600 animate-pulse", stats: { vel: "7", pwr: "10", hak: "9" } },
+  { id: "SCORPION" as const, name: "Skorpion", title: "Ninja Vengador de las Llamas", borderClass: "border-yellow-500 shadow-[0_0_12px_rgba(234,179,8,0.35)]", activeClass: "bg-yellow-500/15 text-yellow-400 border-yellow-500", stats: { vel: "9", pwr: "9", hak: "8" } },
+  { id: "SUBZERO" as const, name: "Sub-Cero", title: "Gran Maestro Criomante Ninja", borderClass: "border-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.35)]", activeClass: "bg-cyan-500/15 text-cyan-400 border-cyan-400", stats: { vel: "8", pwr: "8", hak: "9" } },
+  { id: "REPTILE" as const, name: "Reptil", title: "Ninja Verde Camaleón Invisible", borderClass: "border-green-500 shadow-[0_0_12px_rgba(34,197,94,0.35)]", activeClass: "bg-green-500/15 text-green-400 border-green-500", stats: { vel: "9", pwr: "7", hak: "8" } },
+  { id: "CYRAX" as const, name: "Cyrak", title: "Robot Ninja Cíborg LK", borderClass: "border-yellow-600 shadow-[0_0_12px_rgba(202,138,4,0.35)]", activeClass: "bg-yellow-600/15 text-yellow-500 border-yellow-600", stats: { vel: "8", pwr: "9", hak: "8" } },
+  { id: "FLOYD" as const, name: "Floid", title: "Ninja Rosa Legendario Secreto", borderClass: "border-pink-500 shadow-[0_0_12px_rgba(236,72,153,0.35)]", activeClass: "bg-pink-500/15 text-pink-400 border-pink-500", stats: { vel: "9", pwr: "9", hak: "9" } },
+  { id: "HINATA" as const, name: "Hinati", title: "El Cuervo Volador - Remate de Vóley Sónico", borderClass: "border-orange-500 shadow-[0_0_12px_rgba(249,115,22,0.35)]", activeClass: "bg-orange-500/15 text-orange-400 border-orange-500", stats: { vel: "10", pwr: "8", hak: "8" } },
+  { id: "SHENRON" as const, name: "Shenlon", title: "El Dragón Sagrado de las Esferas del Deseo", borderClass: "border-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.4)]", activeClass: "bg-emerald-500/15 text-emerald-400 border-emerald-500", stats: { vel: "8", pwr: "10", hak: "10" } },
+  { id: "SPIDERMAN" as const, name: "Spiderman", title: "El Hombre Araña - Redes & Sentido Arácnido", borderClass: "border-red-500 shadow-[0_0_12px_rgba(239,68,68,0.4)]", activeClass: "bg-red-500/15 text-red-400 border-red-500", stats: { vel: "10", pwr: "8", hak: "9" } },
+  { id: "JONESY" as const, name: "Jonesy", title: "Agente de Fortnite - Construcción, Pico & Escudo", borderClass: "border-amber-500 shadow-[0_0_12px_rgba(245,158,11,0.4)]", activeClass: "bg-amber-500/15 text-amber-400 border-amber-500", stats: { vel: "8", pwr: "9", hak: "9" } }
 ];
 
 export const getHenchmanInfo = (stageId: number, bossName: string, count: number, playerCharId?: FighterId) => {
@@ -372,8 +382,8 @@ export default function App() {
       const stage = STORY_STAGES.find(s => s.id === activeStageId);
       const subProg = storySubProgress[activeStageId] || 1;
       
-      if (subProg <= 25) {
-        // Combates de Secuaces 1 a 25
+      if (subProg <= 8) {
+        // Combates de Secuaces 1 a 8
         defeatedHenchmenCountRef.current = subProg;
         setDefeatedHenchmenCount(subProg);
         isBossSpawnedRef.current = false;
@@ -385,17 +395,17 @@ export default function App() {
           aiRef.current.name = hInfo.name;
           aiRef.current.isHenchman = true; // Habilitar la paleta de colores alternativa para el secuaz
           
-          // La dificultad/HP del secuaz escala gradualmente del combate 1 al 25 de forma ascendente
-          const hHealth = Math.min(100, 60 + Math.round((subProg - 1) * 1.6));
+          // La dificultad/HP del secuaz escala gradualmente del combate 1 al 8 de forma ascendente
+          const hHealth = Math.min(100, 60 + Math.round((subProg - 1) * 5));
           startingAiHealth = hHealth;
           aiRef.current.health = hHealth;
         } else {
           aiRef.current = new Fighter(aChar, center + 150, 480);
         }
       } else {
-        // Combate Final de Boss (Combate #26)
-        defeatedHenchmenCountRef.current = 26;
-        setDefeatedHenchmenCount(26);
+        // Combate Final de Boss (Combate #9)
+        defeatedHenchmenCountRef.current = 9;
+        setDefeatedHenchmenCount(9);
         isBossSpawnedRef.current = true;
         setIsBossSpawned(true);
 
@@ -823,7 +833,7 @@ export default function App() {
       if (gameMode === "story") {
         const currentSubProgress = storySubProgress[selectedStageId] || 1;
         
-        if (currentSubProgress <= 25) {
+        if (currentSubProgress <= 8) {
           // El jugador venció a un secuaz de nivel
           const nextSub = currentSubProgress + 1;
           const nextProgress = { ...storySubProgress, [selectedStageId]: nextSub };
@@ -833,9 +843,9 @@ export default function App() {
           setLastVictoryWasHenchmanMatch(true);
           setJustCompletedSubProgress(currentSubProgress);
         } else {
-          // El jugador venció al Jefe del Capítulo (Combate #26)
+          // El jugador venció al Jefe del Capítulo (Combate #9)
           setLastVictoryWasHenchmanMatch(false);
-          setJustCompletedSubProgress(26);
+          setJustCompletedSubProgress(9);
 
           const stage = STORY_STAGES.find(s => s.id === selectedStageId);
           if (stage) {
@@ -3374,7 +3384,7 @@ export default function App() {
                   GRAND LINE BRAWL ENGINE
                 </span>
                 <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white mt-1">
-                  ONE PIECE <span className="text-[#ffe680]">MORTAL FIGHTER 1</span>
+                  ONE PIECE <span className="text-[#ffe680]">MORTAL FIGHTR 1</span>
                 </h2>
               </div>
 
@@ -3512,7 +3522,7 @@ export default function App() {
                     ¿REINICIAR TODO EL MODO HISTORIA?
                   </h3>
                   <p className="text-xs text-violet-200/70 leading-relaxed mb-6">
-                    Se restablecerán todos los episodios de las islas, tus sub-combates internos (1-25) y los combatientes iniciales que hayas desbloqueado. Volverás de cero a Orange Town.
+                    Se restablecerán todos los episodios de las islas, tus sub-combates internos (1-8) y los combatientes iniciales que hayas desbloqueado. Volverás de cero a Orange Town.
                   </p>
                   <div className="flex gap-2.5">
                     <button
@@ -3695,14 +3705,14 @@ export default function App() {
                             </div>
                           </div>
 
-                          {/* Progreso de Sub-Combates 1-25 + Boss */}
+                          {/* Progreso de Sub-Combates 1-8 + Boss */}
                           <div className="mt-2.5 bg-violet-950/20 border border-violet-500/15 rounded-xl p-3 flex flex-col gap-2">
                             <div className="flex justify-between items-center text-[10px] font-mono">
                               <span className="text-[#ffe680] font-bold">PROGRESO DEL CAPÍTULO:</span>
                               <span className="text-white/60 font-bold">
                                 {(() => {
                                   const subProg = storySubProgress[stage.id] || 1;
-                                  return subProg <= 25 ? `COMBATE ${subProg} de 25 SECUACES` : `👑 COMBATE FINAL #26 VS JEFE`;
+                                  return subProg <= 8 ? `COMBATE ${subProg} de 8 SECUACES` : `👑 COMBATE FINAL #9 VS JEFE`;
                                 })()}
                               </span>
                             </div>
@@ -3710,7 +3720,7 @@ export default function App() {
                             {/* Barra de Progreso Visual */}
                             {(() => {
                               const subProg = storySubProgress[stage.id] || 1;
-                              const pct = Math.round((subProg / 26) * 100);
+                              const pct = Math.round((subProg / 9) * 100);
                               return (
                                 <div className="w-full bg-[#100624] h-3 rounded-full overflow-hidden border border-white/5 relative flex items-center">
                                   <div 
@@ -3727,7 +3737,7 @@ export default function App() {
                             {/* Detalle del combatiente secuaz asignado actual */}
                             {(() => {
                               const subProg = storySubProgress[stage.id] || 1;
-                              if (subProg <= 25) {
+                              if (subProg <= 8) {
                                 const hInfo = getHenchmanInfo(stage.id, stage.opponentName, subProg - 1, playerCharacter);
                                 return (
                                   <div className="flex items-center justify-between text-[10px] bg-black/40 border border-white/5 p-1.5 rounded-lg mt-0.5">
@@ -4817,7 +4827,7 @@ export default function App() {
                 {/* Cabecera del control con botón para ocultar rápido */}
                 <div className="flex justify-between items-center border-b border-white/5 pb-2 text-[10px] text-white/40 font-mono">
                   <span className="flex items-center gap-1">
-                    <Smartphone className="w-3.5 h-3.5 text-[#ffe680]" /> MANDO ARCADE TÁCTIL (ONE PIECE FIGHTER)
+                    <Smartphone className="w-3.5 h-3.5 text-[#ffe680]" /> MANDO ARCADE TÁCTIL (ONE PIECE FIGHTR)
                   </span>
                   <button
                     onClick={() => {
